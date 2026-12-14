@@ -1,0 +1,17 @@
+# Fichiers personnels ou tirés du jeu du joueur : ne jamais les livrer ni les partager
+ressources_jeu/
+rapports/
+captures/
+a_verifier/
+__pycache__/
+interface_reglages.json
+interface_profils.json
+interface_reglages.json.tmp
+interface_profils.json.tmp
+donnees/village.json
+# Captures du village de Kelvin (tests du bot) : pas pour les acheteurs
+outils/captures_test/
+# Versions construites (outils/construire_version.py) et fichiers de travail du développeur
+versions/
+.impeccable/
+platform-tools/
