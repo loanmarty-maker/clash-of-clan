@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="jeton" content="{{JETON}}">
+<title>Bot Clash of Clans</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="analyse.css">
+<script src="analyse.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <span class="nom-app">Bot Clash of Clans</span>
+  <span id="pastille" class="pastille arrete"><span aria-hidden="true">■</span> Arrêté</span>
+  <span id="puce-essai" class="puce-essai" hidden>ESSAI</span>
+  <div class="commandes">
+    <button id="b-demarrer" class="bouton principal gros" type="button">Démarrer</button>
+    <button id="b-pause" class="bouton sombre gros" type="button" hidden>Pause</button>
+    <button id="b-arreter" class="bouton danger gros" type="button" hidden>Arrêter</button>
+    <button id="b-encours" class="bouton sombre gros" type="button" aria-disabled="true" hidden>Arrêt en cours…</button>
+  </div>
+</header>
+<nav class="nav" aria-label="Écrans">
+  <a href="#bot" data-nav="bot">Bot</a>
+  <a href="#compos" data-nav="compos">Compos</a>
+  <a href="#analyse" data-nav="analyse">Analyse</a>
+  <a href="#journal" data-nav="journal">Journal</a>
+  <a href="#aide" data-nav="aide">Aide <span id="badge-aide" class="badge" hidden>!<span class="invisible"> : action requise</span></span></a>
+</nav>
+<p id="annonce" class="invisible" role="status"></p>
+
+<main id="contenu" tabindex="-1">
+  <div id="alerte" class="alerte-ecran" role="alert" hidden>
+    <p id="alerte-texte"></p>
+    <button id="alerte-fermer" class="bouton petit" type="button">Fermer</button>
+  </div>
+
+  <!-- ===================== Bot ===================== -->
+  <section id="e-bot" class="ecran" data-ecran="bot" aria-labelledby="t-bot">
+    <h1 id="t-bot" class="invisible" tabindex="-1">Bot</h1>
+    <div class="grille-bot">
+      <div class="col">
+        <section class="carte" aria-labelledby="t-faire">
+          <h2 id="t-faire" tabindex="-1">Que doit faire le bot ?</h2>
+          <p id="note-marche" class="note-marche" hidden>Le bot tourne avec les réglages du démarrage. Les changements servent au prochain démarrage.</p>
+
+          <fieldset class="groupe">
+            <legend>Village</legend>
+            <div class="segment">
+              <label><input type="radio" name="village" value="principal" data-cle="village"><span class="img-jeu" data-img="batiments/hdv" hidden></span>Village principal</label>
+              <label><input type="radio" name="village" value="mdo" data-cle="village" disabled><span class="img-jeu" data-img="batiments/mdo" hidden></span>Base des ouvriers (bientôt)</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="groupe">
+            <legend>Objectif</legend>
+            <div class="options-objectif">
+              <label class="option"><input type="radio" name="objectif" value="farm" data-cle="objectif" aria-labelledby="t-obj-farm" aria-describedby="d-obj-farm">
+                <span class="option-titre" id="t-obj-farm">Farmer</span>
+                <span class="option-desc" id="d-obj-farm">Attaque en boucle pour gagner de l'or, de l'élixir et de l'élixir noir.</span></label>
+              <label class="option"><input type="radio" name="objectif" value="amelio" data-cle="objectif" aria-labelledby="t-obj-amelio" aria-describedby="d-obj-amelio">
+                <span class="option-titre" id="t-obj-amelio">Améliorer</span>
+                <span class="option-desc" id="d-obj-amelio">Lance les améliorations dès qu'un ouvrier, le labo ou l'animalerie est libre.</span></label>
+              <label class="option option-large"><input type="radio" name="objectif" value="forge" data-cle="objectif" aria-labelledby="t-obj-forge" aria-describedby="d-obj-forge">
+                <span class="option-titre" id="t-obj-forge">Événement Forge</span>
+                <span class="option-desc" id="d-obj-forge">Attaque pour gagner les matériaux d'assemblage (Hache tempétueuse), valide les commandes gratuites. <b id="forge-dates"></b></span></label>
+            </div>
+          </fieldset>
+
+          <div class="groupe" id="g-amelio" role="group" aria-labelledby="l-amelio">
+            <div class="cases-ligne">
+              <span class="etiquette-ligne" id="l-amelio">À améliorer</span>
+              <span class="texte-fixe"><span class="img-jeu" data-img="batiments/ouvrier" hidden></span>Bâtiments : toujours</span>
+              <label class="case" data-champ="amelio_heros"><input type="checkbox" data-cle="amelio_heros"><span>Héros</span></label>
+              <label class="case" data-champ="amelio_labo"><input type="checkbox" data-cle="amelio_labo"><span id="nom-labo">Laboratoire</span></label>
+              <label class="case" data-champ="amelio_animaux"><input type="checkbox" data-cle="amelio_animaux"><span>Animalerie</span></label>
+            </div>
+          </div>
+
+          <fieldset class="groupe">
+            <legend>Options</legend>
+            <label class="case"><input type="checkbox" data-cle="murs" aria-labelledby="t-murs" aria-describedby="aide-murs">
+              <span id="t-murs">Améliorer les remparts avec le surplus</span><span class="aide" id="aide-murs"></span></label>
+            <label class="case" data-champ="farmer"><input type="checkbox" data-cle="farmer" aria-labelledby="t-farmer" aria-describedby="aide-farmer">
+              <span id="t-farmer">Attaquer aussi pour payer les améliorations</span>
+              <span class="aide" id="aide-farmer">Le bot attaque en boucle et lance les améliorations à chaque retour au village.</span></label>
+            <label class="case" id="g-forge" data-champ="forge_commandes"><input type="checkbox" data-cle="forge_commandes" aria-labelledby="t-forge-commandes" aria-describedby="aide-forge-commandes">
+              <span id="t-forge-commandes">Collecter le bâtiment, valider les commandes gratuites et récupérer les récompenses gratuites</span>
+              <span class="aide" id="aide-forge-commandes">Toutes les 30 min. Jamais le Pass d'assemblage, jamais « Actualiser » en gemmes, jamais d'échange avec le clan.</span></label>
+            <label class="case"><input type="checkbox" data-cle="essai" id="essai" aria-labelledby="t-essai" aria-describedby="aide-essai">
+              <span id="t-essai">Mode essai : ne rien dépenser</span>
+              <span class="aide" id="aide-essai">Le bot fait son tour et écrit dans le journal ce qu'il aurait lancé, sans toucher le bouton qui dépense. En attaque, il s'arrête avant le premier combat.</span></label>
+          </fieldset>
+
+          <div class="ligne-arret">
+            <label for="limite">Arrêt automatique</label>
+            <select id="limite" data-cle="limite" aria-describedby="aide-limite">
+              <option value="aucune">Jamais (jusqu'à « Arrêter »)</option>
+              <option value="duree">Après une durée</option>
+              <option value="attaques" data-champ="attaques">Après un nombre d'attaques</option>
+            </select>
+            <span id="z-duree" class="saisie">
+              <input id="heures" class="court" type="text" inputmode="numeric" data-cle="heures" data-nombre data-min="0" aria-label="Heures" aria-describedby="heures-aide"><span>h</span>
+              <input id="minutes" class="court" type="text" inputmode="numeric" data-cle="minutes" data-nombre data-min="0" aria-label="Minutes" aria-describedby="minutes-aide"><span>min</span>
+            </span>
+            <span id="z-attaques" class="saisie">
+              <input id="attaques" class="court" type="text" inputmode="numeric" data-cle="attaques" data-nombre data-min="1" aria-label="Nombre d'attaques" aria-describedby="attaques-aide"><span>attaques</span>
+            </span>
+            <span class="aide" id="aide-limite"></span>
+            <span class="faute" id="heures-aide"></span><span class="faute" id="minutes-aide"></span><span class="faute" id="attaques-aide"></span>
+          </div>
+
+          <div class="resume">
+            <h3>Résumé</h3>
+            <p id="resume"></p>
+            <p id="ligne-recette" data-champ="recette"></p>
+          </div>
+
+          <details class="avances" id="avances">
+            <summary>Réglages avancés <span class="compteur" id="compteur"></span></summary>
+            <div class="avances-corps">
+              <fieldset class="groupe" data-groupe>
+                <legend>Choix des villages à attaquer</legend>
+                <div class="champs">
+                  <div class="champ" data-champ="seuil">
+                    <label for="seuil">Or + élixir à gagner, au moins</label>
+                    <span class="saisie"><input id="seuil" class="nombre" type="text" inputmode="numeric" data-cle="seuil" data-nombre data-min="0" aria-describedby="seuil-aide seuil-p"></span>
+                    <span class="puces" role="group" aria-label="Valeurs rapides">
+                      <button type="button" class="puce" data-puce="seuil" data-valeur="1M">1M</button>
+                      <button type="button" class="puce" data-puce="seuil" data-valeur="1,5M">1,5M</button>
+                      <button type="button" class="puce" data-puce="seuil" data-valeur="2M">2M</button>
+                      <button type="button" class="puce" data-puce="seuil" data-valeur="3M">3M</button>
+                    </span>
+                    <span class="aide" id="seuil-aide"></span>
+                    <span class="aide" id="seuil-p">En dessous, le bot passe au village suivant. Plus haut = plus de recherches.</span>
+                  </div>
+                  <div class="champ" data-champ="min_or">
+                    <label for="min_or">Or à gagner, au moins</label>
+                    <span class="saisie"><input id="min_or" class="nombre" type="text" inputmode="numeric" data-cle="min_or" data-nombre data-min="0" aria-describedby="min_or-aide"><span class="unite or">or</span></span>
+                    <span class="aide" id="min_or-aide"></span><span class="aide">0 = pas de condition</span>
+                  </div>
+                  <div class="champ" data-champ="min_elixir">
+                    <label for="min_elixir">Élixir à gagner, au moins</label>
+                    <span class="saisie"><input id="min_elixir" class="nombre" type="text" inputmode="numeric" data-cle="min_elixir" data-nombre data-min="0" aria-describedby="min_elixir-aide"><span class="unite elixir">élixir</span></span>
+                    <span class="aide" id="min_elixir-aide"></span><span class="aide">0 = pas de condition</span>
+                  </div>
+                  <div class="champ" data-champ="min_noir">
+                    <label for="min_noir">Élixir noir à gagner, au moins</label>
+                    <span class="saisie"><input id="min_noir" class="nombre" type="text" inputmode="numeric" data-cle="min_noir" data-nombre data-min="0" aria-describedby="min_noir-aide"><span class="unite noir">élixir noir</span></span>
+                    <span class="aide" id="min_noir-aide"></span><span class="aide">0 = pas de condition. Si le noir n'est pas lisible, le village est passé.</span>
+                  </div>
+                  <div class="champ" data-champ="recherches_max">
+                    <label for="recherches_max">Villages passés d'affilée, au plus</label>
+                    <span class="saisie"><input id="recherches_max" class="court" type="text" inputmode="numeric" data-cle="recherches_max" data-nombre data-min="1" aria-describedby="recherches_max-aide"></span>
+                    <span class="aide" id="recherches_max-aide"></span>
+                    <span class="aide">Chaque recherche coûte un peu d'or. Après ce nombre, le bot rentre au village puis recommence.</span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="groupe" data-groupe>
+                <legend>Réserves (jamais dépensées)</legend>
+                <div class="champs">
+                  <div class="champ" data-champ="reserve_or">
+                    <label for="reserve_or">Or à garder, au moins</label>
+                    <span class="saisie"><input id="reserve_or" class="nombre" type="text" inputmode="numeric" data-cle="reserve_or" data-nombre data-min="0" aria-describedby="reserve_or-aide"><span class="unite or">or</span></span>
+                    <span class="aide" id="reserve_or-aide"></span>
+                  </div>
+                  <div class="champ" data-champ="reserve_elixir">
+                    <label for="reserve_elixir">Élixir à garder, au moins</label>
+                    <span class="saisie"><input id="reserve_elixir" class="nombre" type="text" inputmode="numeric" data-cle="reserve_elixir" data-nombre data-min="0" aria-describedby="reserve_elixir-aide"><span class="unite elixir">élixir</span></span>
+                    <span class="aide" id="reserve_elixir-aide"></span>
+                  </div>
+                  <div class="champ" data-champ="reserve_noir">
+                    <label for="reserve_noir">Élixir noir à garder, au moins</label>
+                    <span class="saisie"><input id="reserve_noir" class="nombre" type="text" inputmode="numeric" data-cle="reserve_noir" data-nombre data-min="0" aria-describedby="reserve_noir-aide"><span class="unite noir">élixir noir</span></span>
+                    <span class="aide" id="reserve_noir-aide"></span>
+                    <span class="aide">Le bot ne lance une amélioration en élixir noir que s'il reste au moins ce montant après.</span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="groupe" data-groupe>
+                <legend>Remparts</legend>
+                <div class="champs">
+                  <div class="champ" data-champ="murs_des_or">
+                    <label for="murs_des_or">Commencer les remparts en or à partir de</label>
+                    <span class="saisie"><input id="murs_des_or" class="nombre" type="text" inputmode="numeric" data-cle="murs_des_or" data-nombre data-min="0" aria-describedby="murs_des_or-aide"><span class="unite or">or</span></span>
+                    <span class="aide" id="murs_des_or-aide"></span><span class="aide">0 = dès que la réserve est dépassée.</span>
+                  </div>
+                  <div class="champ" data-champ="murs_des_elixir">
+                    <label for="murs_des_elixir">Commencer les remparts en élixir à partir de</label>
+                    <span class="saisie"><input id="murs_des_elixir" class="nombre" type="text" inputmode="numeric" data-cle="murs_des_elixir" data-nombre data-min="0" aria-describedby="murs_des_elixir-aide"><span class="unite elixir">élixir</span></span>
+                    <span class="aide" id="murs_des_elixir-aide"></span><span class="aide">0 = dès que la réserve est dépassée.</span>
+                  </div>
+                  <div class="champ" data-champ="murs_max">
+                    <label for="murs_max">Remparts au plus à chaque retour au village</label>
+                    <span class="saisie"><input id="murs_max" class="court" type="text" inputmode="numeric" data-cle="murs_max" data-nombre data-min="1" aria-describedby="murs_max-aide"></span>
+                    <span class="aide" id="murs_max-aide"></span>
+                    <span class="aide" id="aide-murs-max">Payés avec l'or et l'élixir du village, jamais avec des gemmes.</span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="groupe">
+                <legend>Village</legend>
+                <label class="case"><input type="checkbox" data-cle="recolte" aria-labelledby="t-recolte" aria-describedby="aide-recolte">
+                  <span id="t-recolte">Récolter les ressources</span>
+                  <span class="aide" id="aide-recolte">Mines, extracteurs, foreuses et charrette à butin, environ toutes les 15 min. Rien n'est payé.</span></label>
+              </fieldset>
+
+              <fieldset class="groupe">
+                <legend>BlueStacks</legend>
+                <div class="champs">
+                  <div class="champ">
+                    <label for="instance">Instance BlueStacks</label>
+                    <select id="instance" data-cle="instance" aria-describedby="aide-instance">
+                      <option value="">Automatique (recommandé)</option>
+                    </select>
+                    <span class="aide" id="aide-instance">Automatique : la première instance où ADB est activé.</span>
+                  </div>
+                  <div class="champ">
+                    <label for="appareil">Adresse ADB (experts)</label>
+                    <input id="appareil" type="text" data-cle="appareil" placeholder="automatique" maxlength="40" spellcheck="false" aria-describedby="appareil-aide aide-appareil">
+                    <span class="faute" id="appareil-aide"></span>
+                    <span class="aide" id="aide-appareil">Laisse vide. Exemple : 127.0.0.1:5565.</span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="groupe">
+                <legend>Préréglages</legend>
+                <ul id="liste-profils" class="prereglages"></ul>
+                <p id="profil-retour" class="retour succes" role="status"></p>
+                <div class="champ" style="margin-top:12px">
+                  <label for="profil-nom">Enregistrer les réglages actuels</label>
+                  <span class="saisie"><input id="profil-nom" type="text" maxlength="40" placeholder="Nom du préréglage" aria-describedby="profil-aide">
+                    <button id="b-profil" class="bouton principal petit" type="button">Enregistrer</button></span>
+                  <span class="faute" id="profil-aide"></span>
+                </div>
+              </fieldset>
+
+              <p><button id="b-defaut" class="lien" type="button">Remettre les réglages avancés par défaut</button></p>
+            </div>
+          </details>
+        </section>
+      </div>
+
+      <div class="col col-etat">
+        <section class="carte" aria-labelledby="t-etat">
+          <h2 id="t-etat" class="invisible">État</h2>
+          <p id="etat-mot" class="etat-mot arrete"><span class="glyphe" aria-hidden="true">■</span><span id="etat-texte">Arrêté</span></p>
+          <ul class="etat-infos">
+            <li id="etat-depuis" hidden></li>
+            <li id="etat-arret"></li>
+          </ul>
+          <div id="signal" class="signal" hidden>
+            <p id="signal-texte"></p>
+            <div class="actions" id="signal-actions"></div>
+          </div>
+          <p id="etat-retour" class="retour succes" role="status"></p>
+          <p id="signal-alerte" class="invisible" role="alert"></p>
+        </section>
+
+        <section class="carte" aria-labelledby="t-activite">
+          <div class="carte-titre"><h2 id="t-activite">Activité</h2><a href="#journal">Tout le journal</a></div>
+          <ul id="activite" class="activite"></ul>
+        </section>
+
+        <section id="carte-forge" class="carte" aria-labelledby="t-forge" hidden>
+          <div class="carte-titre"><h2 id="t-forge">Événement Forge</h2><a href="#aide/forge">Aide Forge</a></div>
+          <p id="forge-points">Points : ? / 4 500</p>
+          <progress id="forge-barre" class="barre-points" max="4500" value="0" aria-labelledby="forge-points"></progress>
+          <ul class="etat-infos">
+            <li id="forge-mat"></li>
+            <li id="forge-cmd"></li>
+            <li><span id="forge-sans"></span><span id="forge-sans-aide" hidden> : captures dans <code>a_verifier</code>, à montrer pour le calibrage.</span></li>
+          </ul>
+        </section>
+
+        <section class="carte" aria-labelledby="t-bs">
+          <div class="carte-titre"><h2 id="t-bs">BlueStacks</h2><a href="#aide/bluestacks">Réglages BlueStacks</a></div>
+          <p id="bs-ligne">Vérification…</p>
+          <div class="actions" style="margin-top:8px"><button id="b-verifier-bot" class="bouton petit" type="button">Vérifier</button></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Compos ===================== -->
+  <section id="e-compos" class="ecran" data-ecran="compos" aria-labelledby="t-compos" hidden>
+    <h1 id="t-compos" tabindex="-1">Compos</h1>
+    <div class="carte barre-compos">
+      <div class="champ">
+        <label for="hdv">Mon HDV</label>
+        <select id="hdv" data-cle="hdv" aria-describedby="hdv-aide">
+          <option value="10">HDV 10</option><option value="11">HDV 11</option><option value="12">HDV 12</option>
+          <option value="13">HDV 13</option><option value="14">HDV 14</option><option value="15">HDV 15</option>
+          <option value="16">HDV 16</option><option value="17">HDV 17</option>
+        </select>
+        <span class="aide" id="hdv-aide"></span>
+      </div>
+      <div class="champ large">
+        <label for="recette">Recette utilisée par le bot</label>
+        <input id="recette" class="large" type="text" maxlength="40" list="noms-recettes" spellcheck="false" aria-describedby="aide-recette">
+        <datalist id="noms-recettes"></datalist>
+        <span class="aide" id="aide-recette">Nom exact d'une recette de l'onglet « Recettes sauvegardées » du jeu. Vide = le bot attaque avec l'armée déjà prête.</span>
+      </div>
+      <fieldset class="filtre" id="filtre">
+        <legend>Afficher</legend>
+        <label><input type="radio" name="filtre" value="jouables"><span id="f-jouables">Jouables par le bot</span></label>
+        <label><input type="radio" name="filtre" value="toutes"><span id="f-toutes">Toutes</span></label>
+      </fieldset>
+      <details class="depliant" style="flex-basis:100%">
+        <summary>Autres HDV</summary>
+        <div class="autres-hdv" id="autres-hdv"></div>
+      </details>
+    </div>
+    <p id="compos-retour" class="retour succes" role="status" style="margin-top:12px"></p>
+    <p id="raison-envoyer" class="aide" style="margin-top:12px" hidden>Arrête le bot pour envoyer une compo au jeu.</p>
+    <div id="bandeau-images" class="info-bandeau" hidden>
+      <p>Les images des troupes viennent de ton propre jeu. Récupère-les une fois (bot arrêté, 2 à 5 min).</p>
+      <button id="b-images-compos" class="bouton petit" type="button">Récupérer</button>
+      <button id="b-bandeau-fermer" class="lien" type="button">Masquer</button>
+    </div>
+    <ul id="liste-compos" class="liste-compos" aria-label="Compos proposées"></ul>
+  </section>
+
+  <!-- ===================== Analyse ===================== -->
+  <section id="e-analyse" class="ecran" data-ecran="analyse" aria-labelledby="t-analyse" hidden>
+    <h1 id="t-analyse" tabindex="-1">Analyse</h1>
+    <section class="carte" aria-labelledby="t-analyser">
+      <h2 id="t-analyser">Analyser mon compte</h2>
+      <ol class="etapes">
+        <li>Dans le jeu : Profil &gt; Paramètres &gt; Paramètres supplémentaires.</li>
+        <li>Exporter les données du village (format JSON) &gt; Copier.</li>
+        <li>Reviens ici et clique sur « Analyser le compte ».</li>
+      </ol>
+      <p class="aide">Le bot doit être en pause ou arrêté. L'export reste sur ton PC.</p>
+      <div class="actions" style="margin-top:12px">
+        <button id="b-analyse" class="bouton principal" type="button">Analyser le compte</button>
+        <a id="b-rapport" class="bouton" href="#" target="_blank" rel="noopener" hidden>Ouvrir le rapport</a>
+      </div>
+      <p id="analyse-note" class="aide" role="status" style="margin-top:8px"></p>
+      <div id="analyse-erreur" class="alerte-ecran" role="alert" style="margin-top:12px" hidden></div>
+    </section>
+    <div id="analyse-vue"><p class="vide">Pas encore d'analyse. Suis les 3 étapes ci-dessus : ça prend une minute.</p></div>
+  </section>
+
+  <!-- ===================== Journal ===================== -->
+  <section id="e-journal" class="ecran" data-ecran="journal" aria-labelledby="t-journal" hidden>
+    <h1 id="t-journal" tabindex="-1">Journal</h1>
+    <div class="barre-journal">
+      <fieldset class="filtre">
+        <legend class="invisible">Lignes affichées</legend>
+        <label><input type="radio" name="filtre-journal" value="tout" checked><span>Tout</span></label>
+        <label><input type="radio" name="filtre-journal" value="important"><span>Important</span></label>
+      </fieldset>
+      <button id="b-copier-journal" class="bouton" type="button">Copier</button>
+      <button id="b-fin-journal" class="bouton" type="button">Aller à la fin</button>
+      <span id="journal-retour" class="retour succes" role="status"></span>
+    </div>
+    <pre id="journal" class="journal" tabindex="0" role="log" aria-live="off" aria-label="Journal du bot"></pre>
+  </section>
+
+  <!-- ===================== Aide ===================== -->
+  <section id="e-aide" class="ecran" data-ecran="aide" aria-label="Aide" hidden>
+    <div class="grille-aide">
+      <nav class="nav-aide" aria-label="Pages de l'aide">
+      <ul class="pages-aide" id="pages-aide">
+        <li><a href="#aide/demarrage" data-page="demarrage">Démarrage rapide</a></li>
+        <li><a href="#aide/bot" data-page="bot">Ce que fait le bot</a></li>
+        <li><a href="#aide/reglages" data-page="reglages">Les réglages, un par un</a></li>
+        <li><a href="#aide/forge" data-page="forge">Événement Forge</a></li>
+        <li><a href="#aide/securite" data-page="securite">Ce que le bot ne fait jamais</a></li>
+        <li><a href="#aide/compos" data-page="compos">Compos et recettes</a></li>
+        <li><a href="#aide/analyse" data-page="analyse">Analyse du compte</a></li>
+        <li><a href="#aide/bluestacks" data-page="bluestacks">BlueStacks et installation</a></li>
+        <li><a href="#aide/problemes" data-page="problemes">Problèmes fréquents</a></li>
+        <li><a href="#aide/partage" data-page="partage">Ce qu'il ne faut pas partager</a></li>
+        <li><a href="#aide/contact" data-page="contact">Contact</a></li>
+      </ul>
+      </nav>
+      <div>
+        <div class="choix-aide">
+          <label for="choix-aide" class="etiquette">Page de l'aide</label>
+          <select id="choix-aide"></select>
+        </div>
+
+        <article class="page-aide" data-page="demarrage">
+          <h1 tabindex="-1">Démarrage rapide</h1>
+          <ol>
+            <li>Vérifie ton ordinateur : Aide &gt; BlueStacks et installation &gt; « Vérifier ». Tout doit être coché.</li>
+            <li>Règle BlueStacks : écran 1600 x 900, ADB activé. Le bouton « Régler » le fait pour toi (BlueStacks fermé).</li>
+            <li>Ouvre Clash of Clans dans BlueStacks, sur ton village, jeu en français.</li>
+            <li>Pour attaquer au village principal : crée la recette « BOT EDRAG » (Compos &gt; « Envoyer au jeu », puis sauvegarde-la sous ce nom).</li>
+            <li>Choisis le village et l'objectif, coche « Mode essai » la première fois, puis « Démarrer ». Ne touche plus au jeu ; « Pause » ou « Arrêter » quand tu veux.</li>
+          </ol>
+          <p class="encadre">Fermer cette fenêtre n'arrête pas le bot. Rouvre INTERFACE.bat pour le retrouver.</p>
+          <p style="margin-top:16px"><button id="b-relancer-assistant" class="bouton" type="button">Relancer l'assistant</button></p>
+        </article>
+
+        <article class="page-aide" data-page="bot" hidden>
+          <h1 tabindex="-1">Ce que fait le bot</h1>
+          <div class="defile-x">
+          <table class="tableau">
+            <caption>Village et objectif</caption>
+            <thead><tr><th scope="col"></th><th scope="col">Farmer</th><th scope="col">Améliorer</th><th scope="col">Événement Forge</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Village principal</th>
+                <td>Récolte, attaque en boucle avec la recette choisie (« BOT EDRAG » : électro-dragons + ballons). Il faut l'HDV 11 ou plus et la recette sauvegardée dans le jeu. Jamais de « Combat classé ».</td>
+                <td>Lance une amélioration dès qu'un ouvrier est libre, une recherche quand le labo ne travaille pas, un animal quand l'animalerie est libre. Il ne va pas plus vite que toi : sans ouvrier libre, il attend.</td>
+                <td>Du 10/12 au 22/12 seulement. Farm complet, mais pendant le combat il prend d'abord les matériaux d'assemblage, et il valide les commandes gratuites. <a href="#aide/forge">Détails</a></td></tr>
+              <tr><th scope="row">Base des ouvriers</th>
+                <td>Prend le bateau si besoin, récolte, puis attaque en boucle. Toutes les troupes sont posées au même endroit : fait pour le butin, pas pour les trophées.</td>
+                <td>Bâtiments avec l'ouvrier (et O.T.T.O s'il est débloqué) et recherches du labo des étoiles.</td>
+                <td>Indisponible : l'événement n'existe qu'au village principal.</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <h2>Les options</h2>
+          <dl>
+            <dt>Améliorer les remparts avec le surplus</dt><dd>Au-dessus de tes réserves, l'or et l'élixir vont dans les remparts, le moins cher d'abord.</dd>
+            <dt>Attaquer aussi pour payer les améliorations</dt><dd>Avec « Améliorer » : le bot attaque en boucle et lance les améliorations à chaque retour au village. Sans cette case, « Améliorer » n'attaque jamais.</dd>
+            <dt>Mode essai : ne rien dépenser</dt><dd>Le bot fait son tour et écrit « ESSAI : aurait lancé… » dans le journal, sans toucher le bouton qui dépense. En attaque, il s'arrête avant le premier combat.</dd>
+            <dt>Arrêt automatique</dt><dd>Jamais, après une durée, ou après un nombre d'attaques (seulement quand le bot attaque).</dd>
+          </dl>
+          <h2>Événement Forge</h2>
+          <p>Pendant l'événement, le combat propose des récompenses à certains pourcentages de destruction. En « Événement Forge », le bot prend d'abord la rune (3 étoiles), puis le matériau qui manque aux commandes. En « Farmer », il prend d'abord l'or et l'élixir. Tant que l'événement n'est pas réglé sur ton écran, il observe seulement : il ne touche aucune récompense. <a href="#aide/forge">Tout sur l'événement Forge</a></p>
+          <p class="mention">Bot non officiel, non affilié à Supercell. L'utilisation d'un bot est contraire aux conditions d'utilisation de Supercell : risque de bannissement du compte.</p>
+        </article>
+
+        <article class="page-aide" data-page="reglages" hidden>
+          <h1 tabindex="-1">Les réglages, un par un</h1>
+          <p>Les nombres s'écrivent comme tu veux : <code>2 000 000</code>, <code>2M</code>, <code>1,5M</code> ou <code>500k</code>. Une case marquée en rouge n'est pas comprise. Tout est gardé automatiquement.</p>
+          <dl>
+            <dt>Village, Objectif</dt><dd>Où joue le bot et ce qu'il y fait. Par défaut : village principal, Farmer.</dd>
+            <dt>À améliorer</dt><dd>Héros, laboratoire, animalerie : ce que « Améliorer » a le droit de lancer en plus des bâtiments. Par défaut : tout.</dd>
+            <dt>Arrêt automatique</dt><dd>Par défaut : jamais. Durée par défaut 2 h, nombre d'attaques par défaut 40.</dd>
+            <dt>Or + élixir à gagner, au moins</dt><dd>Butin minimum d'un village pour l'attaquer. Défaut : 2 000 000.</dd>
+            <dt>Or, élixir, élixir noir à gagner, au moins</dt><dd>Conditions en plus, ressource par ressource. Défaut : 0 (pas de condition).</dd>
+            <dt>Villages passés d'affilée, au plus</dt><dd>Après ce nombre de « Suivant », le bot rentre puis recommence. Défaut : 300.</dd>
+            <dt>Or et élixir à garder</dt><dd>Jamais dépensés par les remparts ni par les améliorations. Défaut : 1 000 000 chacun.</dd>
+            <dt>Élixir noir à garder</dt><dd>Jamais dépensé par « Améliorer ». Défaut : 0.</dd>
+            <dt>Commencer les remparts à partir de</dt><dd>Le bot attend ce montant avant de faire des remparts. Défaut : 0.</dd>
+            <dt>Remparts au plus à chaque retour</dt><dd>Défaut : 8.</dd>
+            <dt>Récolter les ressources</dt><dd>Mines, extracteurs, foreuses et charrette à butin. Défaut : oui.</dd>
+            <dt>Instance BlueStacks, adresse ADB</dt><dd>Laisse « Automatique » et l'adresse vide, sauf si tu as plusieurs instances.</dd>
+            <dt>Préréglages</dt><dd>Garde tes réglages sous un nom pour les recharger en un clic.</dd>
+          </dl>
+          <p class="mention">Bot non officiel, non affilié à Supercell. L'utilisation d'un bot est contraire aux conditions d'utilisation de Supercell : risque de bannissement du compte.</p>
+        </article>
+
+        <article class="page-aide" data-page="forge" hidden>
+          <h1 tabindex="-1">Événement Forge</h1>
+          <p>Du 10/12 au 22/12 (heure de Paris, à partir de l'HDV 8) : en réunissant des matériaux d'assemblage, on gagne la Hache tempétueuse du Roi des barbares (4 500 points), puis des minerais jusqu'à 10 000 points. Hors de ces dates, l'objectif est grisé et le démarrage est refusé.</p>
+          <h2>Ce que fait le bot</h2>
+          <ul>
+            <li>Il farme comme « Farmer » : même butin minimum, mêmes remparts, même recette.</li>
+            <li>En combat, une fenêtre propose une récompense. Il prend d'abord la rune (rare, seulement aux 3 étoiles), puis le matériau qui manque aux commandes, puis un autre matériau, puis l'or ou l'élixir, et les troupes en dernier.</li>
+            <li>Avec la case « Collecter le bâtiment… », toutes les 30 min : il collecte le bâtiment d'événement, valide les 4 commandes gratuites du jour quand le stock suffit, et récupère les récompenses gratuites.</li>
+            <li>En « Farmer » pendant l'événement, il prend aussi la récompense en combat, mais l'or et l'élixir d'abord.</li>
+          </ul>
+          <h2>Mode observation</h2>
+          <p>Les écrans de l'événement doivent d'abord être réglés sur ton jeu (calibrage). D'ici là, le bot lit, garde une capture dans <code>a_verifier</code> et écrit « FORGE choix : aucun » : il ne touche aucune récompense ni aucun bouton de l'événement. La carte « Événement Forge » de l'écran Bot compte ces « choix non faits ».</p>
+          <h2>La carte de suivi</h2>
+          <dl>
+            <dt>Points</dt><dd>Lus dans la fenêtre des commandes, à chaque visite.</dd>
+            <dt>Matériaux gagnés</dt><dd>Bois, pierre, argile et rune pris en combat depuis le démarrage.</dd>
+            <dt>Commandes validées, choix non faits</dt><dd>Depuis le démarrage. Les choix non faits sont à montrer au vendeur pour le calibrage.</dd>
+          </dl>
+          <p class="encadre">Jamais le Pass d'assemblage, jamais « Actualiser » en gemmes, jamais « Échanger » ni « Demander » avec le clan, jamais « Combat classé ». Le tutoriel de l'événement se fait à la main, une fois.</p>
+          <p class="mention">Bot non officiel, non affilié à Supercell. L'utilisation d'un bot est contraire aux conditions d'utilisation de Supercell : risque de bannissement du compte.</p>
+        </article>
+
+        <article class="page-aide" data-page="securite" hidden>
+          <h1 tabindex="-1">Ce que le bot ne fait jamais</h1>
+          <ul>
+            <li>Il ne dépense jamais de gemmes et ne touche jamais un prix en gemmes.</li>
+            <li>Jamais « Terminer maintenant », jamais de potion, livre, marteau ni anneau.</li>
+            <li>Jamais le magasin, les boosts, les offres payantes ni le Pass.</li>
+            <li>Jamais de « Combat classé », jamais le chat ni les demandes du clan.</li>
+            <li>Événement Forge : jamais le Pass d'assemblage (ni ses commandes, ni sa rangée de récompenses).</li>
+            <li>Jamais « Échanger » ni « Demander » avec le clan.</li>
+            <li>Jamais « Actualiser » en gemmes, jamais une commande terminée avec des gemmes.</li>
+            <li>Fenêtre « Noter le jeu » : seulement « Plus tard ».</li>
+            <li>S'il voit tes gemmes baisser, il s'arrête et ne repart pas tout seul.</li>
+            <li>Si ton compte est ouvert sur un autre appareil, il attend au moins 10 min avant de recharger le jeu.</li>
+          </ul>
+          <p class="mention">Bot non officiel, non affilié à Supercell. L'utilisation d'un bot est contraire aux conditions d'utilisation de Supercell : risque de bannissement du compte.</p>
+        </article>
+
+        <article class="page-aide" data-page="compos" hidden>
+          <h1 tabindex="-1">Compos et recettes</h1>
+          <p>Une <b>recette</b> est une armée sauvegardée dans le jeu. Une <b>compo</b> est une armée proposée par le bot.</p>
+          <ol>
+            <li>Compos : choisis « Mon HDV ». « Jouables par le bot » montre ce que le bot sait poser.</li>
+            <li>« Envoyer au jeu » (bot arrêté) : le jeu ouvre l'écran « Sauvegarder » des recettes. Choisis l'emplacement à remplacer.</li>
+            <li>Renomme la recette exactement « BOT EDRAG », puis sauvegarde.</li>
+            <li>« Utiliser » : le bot activera cette recette avant d'attaquer.</li>
+          </ol>
+          <p class="encadre">Seule la compo électro-dragons + ballons est jouée par le bot. Les autres sont des conseils pour jouer à la main. Envoyer une compo ouvre le jeu sur ce PC : si ton compte est ouvert ailleurs, il y sera déconnecté.</p>
+          <p class="mention">Bot non officiel, non affilié à Supercell. L'utilisation d'un bot est contraire aux conditions d'utilisation de Supercell : risque de bannissement du compte.</p>
+        </article>
+
+        <article class="page-aide" data-page="analyse" hidden>
+          <h1 tabindex="-1">Analyse du compte</h1>
+          <ol>
+            <li>Mets le bot en pause ou arrête-le.</li>
+            <li>Dans le jeu : Profil &gt; Paramètres &gt; Paramètres supplémentaires &gt; Exporter les données du village (format JSON) &gt; Copier.</li>
+            <li>Analyse &gt; « Analyser le compte ».</li>
+          </ol>
+          <p>Tu obtiens la progression par catégorie, les prochaines améliorations, le planning des ouvriers jusqu'au prochain HDV et un rapport à ouvrir ou imprimer. L'export reste sur ton PC (<code>donnees/village.json</code>).</p>
+          <p class="mention">Bot non officiel, non affilié à Supercell. L'utilisation d'un bot est contraire aux conditions d'utilisation de Supercell : risque de bannissement du compte.</p>
+        </article>
+
+        <article class="page-aide page-large" data-page="bluestacks" hidden>
+          <h1 tabindex="-1">BlueStacks et installation</h1>
+          <div class="actions">
+            <button class="bouton principal" type="button" data-verifier>Vérifier</button>
+            <span class="note" data-verifie></span>
+          </div>
+          <section class="section-aide"><h2>Ordinateur</h2><div data-panneau="ordinateur"></div></section>
+          <section class="section-aide"><h2>BlueStacks</h2><div data-panneau="bluestacks"></div></section>
+          <section class="section-aide"><h2>Ressources du jeu</h2><div data-panneau="ressources"></div></section>
+          <p class="mention">Bot non officiel, non affilié à Supercell. L'utilisation d'un bot est contraire aux conditions d'utilisation de Supercell : risque de bannissement du compte.</p>
+        </article>
+
+        <article class="page-aide" data-page="problemes" hidden>
+          <h1 tabindex="-1">Problèmes fréquents</h1>
+          <dl>
+            <dt>Le bot ne trouve pas BlueStacks</dt><dd>Ouvre BlueStacks et Clash of Clans, puis Aide &gt; BlueStacks et installation &gt; « Vérifier ». Si l'ADB est désactivé ou l'écran n'est pas en 1600 x 900 : ferme BlueStacks et clique sur « Régler ».</dd>
+            <dt>Plusieurs instances BlueStacks</dt><dd>Choisis la bonne dans le tableau des instances (Aide &gt; BlueStacks et installation), ou dans Réglages avancés &gt; « Instance BlueStacks ».</dd>
+            <dt>Le jeu dit « Un autre appareil se connecte à ce village »</dt><dd>Ton compte est ouvert ailleurs (téléphone). Le bot ne force jamais : il attend au moins 10 min avant de recharger. Arrête le bot si tu joues sur ton téléphone.</dd>
+            <dt>Le bot touche à côté</dt><dd>L'écran doit être en 1600 x 900, DPI 240 : « Régler » dans Aide &gt; BlueStacks et installation.</dd>
+            <dt>Le bot ne comprend pas les fenêtres</dt><dd>Le jeu doit être en français (paramètres du jeu &gt; Langue).</dd>
+            <dt>Tesseract absent ou sans français</dt><dd>Relance INSTALLER.bat, ou réinstalle Tesseract en cochant « French » dans « Additional language data ».</dd>
+            <dt>Le bot s'arrête : « gemmes »</dt><dd>Arrêt de sécurité : il a vu tes gemmes baisser. Vérifie le jeu, puis relance. Si tu as dépensé des gemmes toi-même, c'est normal.</dd>
+            <dt>Envoyer ton journal au vendeur</dt><dd>Journal &gt; « Copier », puis colle-le dans ton message (le nom de ta session Windows est masqué).</dd>
+          </dl>
+          <p class="mention">Bot non officiel, non affilié à Supercell. L'utilisation d'un bot est contraire aux conditions d'utilisation de Supercell : risque de bannissement du compte.</p>
+        </article>
+
+        <article class="page-aide" data-page="partage" hidden>
+          <h1 tabindex="-1">Ce qu'il ne faut pas partager</h1>
+          <ul>
+            <li>Le dossier <code>ressources_jeu</code> : police et images copiées depuis TON jeu.</li>
+            <li><code>donnees/village.json</code> : l'export de ton village (avec ton identifiant de joueur).</li>
+            <li>Les captures du dossier <code>rapports</code> ou <code>a_verifier</code> qui montrent ton village, sauf au vendeur pour un problème.</li>
+            <li>Tes mots de passe : le vendeur ne te les demandera jamais.</li>
+          </ul>
+          <p class="mention">Bot non officiel, non affilié à Supercell. L'utilisation d'un bot est contraire aux conditions d'utilisation de Supercell : risque de bannissement du compte.</p>
+        </article>
+
+        <article class="page-aide" data-page="contact" hidden>
+          <h1 tabindex="-1">Contact</h1>
+          <div id="contact-liste"></div>
+          <p id="contact-retour" class="retour succes" role="status"></p>
+          <p class="aide" style="margin-top:12px">Pour un problème : décris ce qui se passe et colle le journal (Journal &gt; « Copier »).</p>
+          <p class="mention">Bot non officiel, non affilié à Supercell. L'utilisation d'un bot est contraire aux conditions d'utilisation de Supercell : risque de bannissement du compte.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">Bot non officiel, non affilié à Supercell. L'utilisation d'un bot est contraire aux conditions d'utilisation de Supercell : risque de bannissement du compte.</footer>
+
+<!-- confirmation (remplace confirm()) -->
+<dialog id="confirmation" aria-labelledby="conf-titre" aria-describedby="conf-texte">
+  <h2 id="conf-titre"></h2>
+  <p id="conf-texte"></p>
+  <div class="actions">
+    <button id="conf-non" class="bouton" type="button">Annuler</button>
+    <button id="conf-oui" class="bouton principal" type="button"></button>
+  </div>
+</dialog>
+
+<!-- assistant du premier lancement -->
+<dialog id="assistant" class="assistant" aria-labelledby="as-titre">
+  <p class="progres-assistant" id="as-progres"></p>
+  <h2 id="as-titre" tabindex="-1"></h2>
+  <div data-etape="1">
+    <ul>
+      <li>Il joue à ta place dans BlueStacks : attaques, améliorations, remparts.</li>
+      <li>Il ne dépense jamais de gemmes et s'arrête si elles baissent.</li>
+      <li>Tu choisis ce qu'il fait, tu le lances, tu l'arrêtes quand tu veux.</li>
+    </ul>
+    <p class="avertissement">Bot non officiel, non affilié à Supercell. L'utilisation d'un bot est contraire aux conditions d'utilisation de Supercell : risque de bannissement du compte.</p>
+  </div>
+  <div data-etape="2" hidden><div data-panneau="ordinateur"></div></div>
+  <div data-etape="3" hidden>
+    <p style="margin-bottom:12px">Ouvre BlueStacks et Clash of Clans sur ton village, jeu en français.</p>
+    <div data-panneau="bluestacks"></div>
+  </div>
+  <div data-etape="4" hidden>
+    <p style="margin-bottom:12px">Facultatif : les images rendent les compos plus lisibles. Tu peux le faire plus tard depuis l'Aide.</p>
+    <div data-panneau="ressources"></div>
+  </div>
+  <div data-etape="5" hidden>
+    <fieldset class="groupe"><legend>Village</legend>
+      <div class="segment">
+        <label><input type="radio" name="as-village" value="principal">Village principal</label>
+        <label><input type="radio" name="as-village" value="mdo" disabled>Base des ouvriers (bientôt)</label>
+      </div>
+    </fieldset>
+    <fieldset class="groupe"><legend>Objectif</legend>
+      <div class="segment">
+        <label><input type="radio" name="as-objectif" value="farm">Farmer</label>
+        <label><input type="radio" name="as-objectif" value="amelio">Améliorer</label>
+      </div>
+    </fieldset>
+    <label class="case" style="margin-top:8px"><input type="checkbox" checked disabled><span>Mode essai : ne rien dépenser (imposé pour ce premier lancement)</span></label>
+    <p class="resume" id="as-resume"></p>
+  </div>
+  <div class="pied-assistant">
+    <button id="as-passer" class="lien" type="button">Passer l'assistant</button>
+    <button id="as-retour" class="bouton" type="button">Retour</button>
+    <button id="as-autre" class="bouton" type="button" hidden></button>
+    <button id="as-suivant" class="bouton principal" type="button">Continuer</button>
+  </div>
+</dialog>
+</body>
+</html>

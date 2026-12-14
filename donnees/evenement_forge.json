@@ -1,0 +1,44 @@
+{
+  "nom": "Événement d'assemblage",
+  "equipement": "Hache tempétueuse",
+  "debut": "2026-12-10T08:00:00+00:00",
+  "fin": "2026-12-22T08:00:00+00:00",
+  "points_equipement": 4500,
+  "points_max": 10000,
+  "calibre": true,
+  "materiaux": {
+    "bois":   {"plafond": 1000, "rare": false},
+    "pierre": {"plafond": 1000, "rare": false},
+    "argile": {"plafond": 1000, "rare": false},
+    "rune":   {"plafond": 250,  "rare": true}
+  },
+  "mots": {
+    "choix": ["choisissez", "récompense", "recompense"],
+    "materiau": ["monnaie"],
+    "fabriquer": ["fabriquer"],
+    "recuperer": ["récupérer", "recuperer"],
+    "valider_choix": ["choisir", "prendre", "récupérer", "recuperer"],
+    "insuffisants": ["insuffisant"],
+    "fenetre": ["commandes"]
+  },
+  "ecran": {
+    "choix": [
+      {"bandeau": [510, 118, 1096, 182], "cartes": [[362, 475, 602, 705], [684, 475, 924, 705], [1006, 475, 1244, 705]], "tap": [[480, 430], [803, 430], [1120, 430]]},
+      {"bandeau": [570, 222, 1038, 272], "cartes": [[344, 508, 596, 748], [680, 508, 930, 748], [1012, 508, 1262, 748]], "tap": [[470, 450], [803, 450], [1135, 450]]}
+    ],
+    "onglets": [405, 62, 1190, 140],
+    "onglet_recompenses": [1000, 108],
+    "badge_recompenses": null,
+    "points": [190, 664, 350, 692],
+    "inventaire": [[110, 772, 300, 808], [400, 772, 590, 808], [690, 772, 880, 808], [985, 772, 1175, 808]],
+    "commandes": [
+      {"quantites": [[653, 322, 755, 360], [773, 322, 875, 360]], "materiaux": [[660, 252, 750, 330], [780, 252, 870, 330]], "bouton": [610, 370, 830, 446]},
+      {"quantites": [[653, 570, 755, 608], [773, 570, 875, 608]], "materiaux": [[660, 500, 750, 578], [780, 500, 870, 578]], "bouton": [610, 618, 830, 694]},
+      {"quantites": [[1000, 322, 1102, 360], [1120, 322, 1222, 360]], "materiaux": [[1007, 252, 1097, 330], [1127, 252, 1217, 330]], "bouton": [957, 370, 1177, 446]},
+      {"quantites": [[1000, 567, 1102, 605], [1120, 567, 1222, 605]], "materiaux": [[1007, 497, 1097, 575], [1127, 497, 1217, 575]], "bouton": [957, 615, 1177, 691]}
+    ],
+    "rangee_gratuite": [410, 520, 1540, 735],
+    "materiau_reco": [20, 252, 100, 318],
+    "zone_batiment": [150, 0, 1230, 720]
+  }
+}

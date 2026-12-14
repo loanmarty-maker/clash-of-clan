@@ -1,0 +1,2697 @@
+{
+ "version": 1,
+ "capacites": {
+  "10": {
+   "troupes": 240,
+   "sorts": 11,
+   "engins": 0
+  },
+  "11": {
+   "troupes": 260,
+   "sorts": 11,
+   "engins": 0
+  },
+  "12": {
+   "troupes": 280,
+   "sorts": 11,
+   "engins": 3
+  },
+  "13": {
+   "troupes": 300,
+   "sorts": 11,
+   "engins": 3
+  },
+  "14": {
+   "troupes": 300,
+   "sorts": 11,
+   "engins": 3
+  },
+  "15": {
+   "troupes": 320,
+   "sorts": 11,
+   "engins": 3
+  },
+  "16": {
+   "troupes": 320,
+   "sorts": 11,
+   "engins": 3
+  },
+  "17": {
+   "troupes": 340,
+   "sorts": 11,
+   "engins": 3
+  }
+ },
+ "compos": [
+  {
+   "id": "edrag_ballons_hdv11",
+   "nom": "Électro-dragons + ballons",
+   "hdv_min": 11,
+   "hdv_max": 11,
+   "usage": "farm",
+   "troupes": [
+    {
+     "nom": "Électro-dragon",
+     "id": 4000059,
+     "nb": 7
+    },
+    {
+     "nom": "Ballon",
+     "id": 4000005,
+     "nb": 10
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 4
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 3
+    }
+   ],
+   "engin": null,
+   "heros": [
+    "Roi des barbares",
+    "Reine des archères",
+    "Prince gargouille",
+    "Grand gardien"
+   ],
+   "chateau": "Broyeur de pierres (si l'armée n'en a pas), sinon ballons ou électro-dragon ; sorts : gel ou rage",
+   "strategie": "Ballons en ligne sur un côté, électro-dragons juste derrière, engin au milieu, puis les héros. Rages sur le chemin des dragons, gels sur les tours de l'enfer et la défense aérienne qui tient. C'est l'attaque du bot (recette « BOT EDRAG ») ; le jeu n'emmène que 3 héros, le bot pose ceux de la barre.",
+   "jouable": true,
+   "recette": "BOT EDRAG",
+   "lien": "u7x59-10x5s4x2-3x5"
+  },
+  {
+   "id": "edrag_ballons_hdv12",
+   "nom": "Électro-dragons + ballons",
+   "hdv_min": 12,
+   "hdv_max": 12,
+   "usage": "farm",
+   "troupes": [
+    {
+     "nom": "Électro-dragon",
+     "id": 4000059,
+     "nb": 8
+    },
+    {
+     "nom": "Ballon",
+     "id": 4000005,
+     "nb": 8
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 4
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 3
+    }
+   ],
+   "engin": {
+    "nom": "Broyeur de pierres",
+    "id": 4000062
+   },
+   "heros": [
+    "Roi des barbares",
+    "Reine des archères",
+    "Prince gargouille",
+    "Grand gardien"
+   ],
+   "chateau": "Broyeur de pierres (si l'armée n'en a pas), sinon ballons ou électro-dragon ; sorts : gel ou rage",
+   "strategie": "Ballons en ligne sur un côté, électro-dragons juste derrière, engin au milieu, puis les héros. Rages sur le chemin des dragons, gels sur les tours de l'enfer et la défense aérienne qui tient. C'est l'attaque du bot (recette « BOT EDRAG ») ; le jeu n'emmène que 3 héros, le bot pose ceux de la barre.",
+   "jouable": true,
+   "recette": "BOT EDRAG",
+   "lien": "u8x59-8x5-1x62s4x2-3x5"
+  },
+  {
+   "id": "edrag_ballons_hdv13_14",
+   "nom": "Électro-dragons + ballons",
+   "hdv_min": 13,
+   "hdv_max": 14,
+   "usage": "farm",
+   "troupes": [
+    {
+     "nom": "Électro-dragon",
+     "id": 4000059,
+     "nb": 8
+    },
+    {
+     "nom": "Ballon",
+     "id": 4000005,
+     "nb": 12
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 4
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 3
+    }
+   ],
+   "engin": {
+    "nom": "Broyeur de pierres",
+    "id": 4000062
+   },
+   "heros": [
+    "Roi des barbares",
+    "Reine des archères",
+    "Championne royale",
+    "Prince gargouille",
+    "Grand gardien"
+   ],
+   "chateau": "Broyeur de pierres (si l'armée n'en a pas), sinon ballons ou électro-dragon ; sorts : gel ou rage",
+   "strategie": "Ballons en ligne sur un côté, électro-dragons juste derrière, engin au milieu, puis les héros. Rages sur le chemin des dragons, gels sur les tours de l'enfer et la défense aérienne qui tient. C'est l'attaque du bot (recette « BOT EDRAG ») ; le jeu n'emmène que 4 héros, le bot pose ceux de la barre.",
+   "jouable": true,
+   "recette": "BOT EDRAG",
+   "lien": "u8x59-12x5-1x62s4x2-3x5"
+  },
+  {
+   "id": "edrag_ballons_hdv15_16",
+   "nom": "Électro-dragons + ballons",
+   "hdv_min": 15,
+   "hdv_max": 16,
+   "usage": "farm",
+   "troupes": [
+    {
+     "nom": "Électro-dragon",
+     "id": 4000059,
+     "nb": 9
+    },
+    {
+     "nom": "Ballon",
+     "id": 4000005,
+     "nb": 10
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 4
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 3
+    }
+   ],
+   "engin": {
+    "nom": "Broyeur de pierres",
+    "id": 4000062
+   },
+   "heros": [
+    "Roi des barbares",
+    "Reine des archères",
+    "Championne royale",
+    "Prince gargouille",
+    "Grand gardien"
+   ],
+   "chateau": "Broyeur de pierres (si l'armée n'en a pas), sinon ballons ou électro-dragon ; sorts : gel ou rage",
+   "strategie": "Ballons en ligne sur un côté, électro-dragons juste derrière, engin au milieu, puis les héros. Rages sur le chemin des dragons, gels sur les tours de l'enfer et la défense aérienne qui tient. C'est l'attaque du bot (recette « BOT EDRAG ») ; le jeu n'emmène que 4 héros, le bot pose ceux de la barre.",
+   "jouable": true,
+   "recette": "BOT EDRAG",
+   "lien": "u9x59-10x5-1x62s4x2-3x5"
+  },
+  {
+   "id": "edrag_ballons_hdv17",
+   "nom": "Électro-dragons + ballons",
+   "hdv_min": 17,
+   "hdv_max": 17,
+   "usage": "farm",
+   "troupes": [
+    {
+     "nom": "Électro-dragon",
+     "id": 4000059,
+     "nb": 9
+    },
+    {
+     "nom": "Ballon",
+     "id": 4000005,
+     "nb": 14
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 4
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 3
+    }
+   ],
+   "engin": {
+    "nom": "Broyeur de pierres",
+    "id": 4000062
+   },
+   "heros": [
+    "Roi des barbares",
+    "Reine des archères",
+    "Championne royale",
+    "Prince gargouille",
+    "Grand gardien"
+   ],
+   "chateau": "Broyeur de pierres (si l'armée n'en a pas), sinon ballons ou électro-dragon ; sorts : gel ou rage",
+   "strategie": "Ballons en ligne sur un côté, électro-dragons juste derrière, engin au milieu, puis les héros. Rages sur le chemin des dragons, gels sur les tours de l'enfer et la défense aérienne qui tient. C'est l'attaque du bot (recette « BOT EDRAG ») ; le jeu n'emmène que 4 héros, le bot pose ceux de la barre.",
+   "jouable": true,
+   "recette": "BOT EDRAG",
+   "lien": "u9x59-14x5-1x62s4x2-3x5"
+  },
+  {
+   "id": "gobelins_furtifs_hdv11",
+   "nom": "Gobelins furtifs (super troupe)",
+   "hdv_min": 11,
+   "hdv_max": 11,
+   "usage": "farm",
+   "troupes": [
+    {
+     "nom": "Géant",
+     "id": 4000003,
+     "nb": 6
+    },
+    {
+     "nom": "Sapeur",
+     "id": 4000004,
+     "nb": 10
+    },
+    {
+     "nom": "Gobelin furtif",
+     "id": 4000055,
+     "nb": 70
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 4
+    },
+    {
+     "nom": "Sort de précipitation",
+     "id": 26000011,
+     "nb": 3
+    }
+   ],
+   "engin": null,
+   "heros": [
+    "Roi des barbares",
+    "Reine des archères",
+    "Grand gardien"
+   ],
+   "chateau": "Gobelins furtifs ou géants ; sort de rage",
+   "strategie": "Super troupe : Le joueur doit la booster lui-même dans la caserne (le bot ne booste jamais et ne joue pas cette compo). Géants et sapeurs ouvrent un côté, puis les gobelins furtifs (invisibles 5 s) filent droit sur les réserves et les mines. Très rentable en or et élixir, entraînement rapide.",
+   "jouable": false,
+   "recette": "FARM FURTIFS",
+   "lien": "u6x3-10x4-70x55s4x2-3x11"
+  },
+  {
+   "id": "gobelins_furtifs_hdv12",
+   "nom": "Gobelins furtifs (super troupe)",
+   "hdv_min": 12,
+   "hdv_max": 12,
+   "usage": "farm",
+   "troupes": [
+    {
+     "nom": "Géant",
+     "id": 4000003,
+     "nb": 6
+    },
+    {
+     "nom": "Sapeur",
+     "id": 4000004,
+     "nb": 10
+    },
+    {
+     "nom": "Gobelin furtif",
+     "id": 4000055,
+     "nb": 76
+    },
+    {
+     "nom": "Gobelin",
+     "id": 4000002,
+     "nb": 2
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 4
+    },
+    {
+     "nom": "Sort de précipitation",
+     "id": 26000011,
+     "nb": 3
+    }
+   ],
+   "engin": null,
+   "heros": [
+    "Roi des barbares",
+    "Reine des archères",
+    "Grand gardien"
+   ],
+   "chateau": "Gobelins furtifs ou géants ; sort de rage",
+   "strategie": "Super troupe : Le joueur doit la booster lui-même dans la caserne (le bot ne booste jamais et ne joue pas cette compo). Géants et sapeurs ouvrent un côté, puis les gobelins furtifs (invisibles 5 s) filent droit sur les réserves et les mines. Très rentable en or et élixir, entraînement rapide.",
+   "jouable": false,
+   "recette": "FARM FURTIFS",
+   "lien": "u6x3-10x4-76x55-2x2s4x2-3x11"
+  },
+  {
+   "id": "gobelins_furtifs_hdv13_14",
+   "nom": "Gobelins furtifs (super troupe)",
+   "hdv_min": 13,
+   "hdv_max": 14,
+   "usage": "farm",
+   "troupes": [
+    {
+     "nom": "Géant",
+     "id": 4000003,
+     "nb": 6
+    },
+    {
+     "nom": "Sapeur",
+     "id": 4000004,
+     "nb": 10
+    },
+    {
+     "nom": "Gobelin furtif",
+     "id": 4000055,
+     "nb": 83
+    },
+    {
+     "nom": "Gobelin",
+     "id": 4000002,
+     "nb": 1
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 4
+    },
+    {
+     "nom": "Sort de précipitation",
+     "id": 26000011,
+     "nb": 3
+    }
+   ],
+   "engin": null,
+   "heros": [
+    "Roi des barbares",
+    "Reine des archères",
+    "Grand gardien",
+    "Championne royale"
+   ],
+   "chateau": "Gobelins furtifs ou géants ; sort de rage",
+   "strategie": "Super troupe : Le joueur doit la booster lui-même dans la caserne (le bot ne booste jamais et ne joue pas cette compo). Géants et sapeurs ouvrent un côté, puis les gobelins furtifs (invisibles 5 s) filent droit sur les réserves et les mines. Très rentable en or et élixir, entraînement rapide.",
+   "jouable": false,
+   "recette": "FARM FURTIFS",
+   "lien": "u6x3-10x4-83x55-1x2s4x2-3x11"
+  },
+  {
+   "id": "gobelins_furtifs_hdv15_16",
+   "nom": "Gobelins furtifs (super troupe)",
+   "hdv_min": 15,
+   "hdv_max": 16,
+   "usage": "farm",
+   "troupes": [
+    {
+     "nom": "Géant",
+     "id": 4000003,
+     "nb": 6
+    },
+    {
+     "nom": "Sapeur",
+     "id": 4000004,
+     "nb": 10
+    },
+    {
+     "nom": "Gobelin furtif",
+     "id": 4000055,
+     "nb": 90
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 4
+    },
+    {
+     "nom": "Sort de précipitation",
+     "id": 26000011,
+     "nb": 3
+    }
+   ],
+   "engin": null,
+   "heros": [
+    "Roi des barbares",
+    "Reine des archères",
+    "Grand gardien",
+    "Championne royale"
+   ],
+   "chateau": "Gobelins furtifs ou géants ; sort de rage",
+   "strategie": "Super troupe : Le joueur doit la booster lui-même dans la caserne (le bot ne booste jamais et ne joue pas cette compo). Géants et sapeurs ouvrent un côté, puis les gobelins furtifs (invisibles 5 s) filent droit sur les réserves et les mines. Très rentable en or et élixir, entraînement rapide.",
+   "jouable": false,
+   "recette": "FARM FURTIFS",
+   "lien": "u6x3-10x4-90x55s4x2-3x11"
+  },
+  {
+   "id": "gobelins_furtifs_hdv17",
+   "nom": "Gobelins furtifs (super troupe)",
+   "hdv_min": 17,
+   "hdv_max": 17,
+   "usage": "farm",
+   "troupes": [
+    {
+     "nom": "Géant",
+     "id": 4000003,
+     "nb": 6
+    },
+    {
+     "nom": "Sapeur",
+     "id": 4000004,
+     "nb": 10
+    },
+    {
+     "nom": "Gobelin furtif",
+     "id": 4000055,
+     "nb": 96
+    },
+    {
+     "nom": "Gobelin",
+     "id": 4000002,
+     "nb": 2
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 4
+    },
+    {
+     "nom": "Sort de précipitation",
+     "id": 26000011,
+     "nb": 3
+    }
+   ],
+   "engin": null,
+   "heros": [
+    "Roi des barbares",
+    "Reine des archères",
+    "Grand gardien",
+    "Championne royale"
+   ],
+   "chateau": "Gobelins furtifs ou géants ; sort de rage",
+   "strategie": "Super troupe : Le joueur doit la booster lui-même dans la caserne (le bot ne booste jamais et ne joue pas cette compo). Géants et sapeurs ouvrent un côté, puis les gobelins furtifs (invisibles 5 s) filent droit sur les réserves et les mines. Très rentable en or et élixir, entraînement rapide.",
+   "jouable": false,
+   "recette": "FARM FURTIFS",
+   "lien": "u6x3-10x4-96x55-2x2s4x2-3x11"
+  },
+  {
+   "id": "barch_hdv10",
+   "nom": "Barbares + archères + gobelins (barch)",
+   "hdv_min": 10,
+   "hdv_max": 10,
+   "usage": "farm",
+   "troupes": [
+    {
+     "nom": "Barbare",
+     "id": 4000000,
+     "nb": 80
+    },
+    {
+     "nom": "Archères",
+     "id": 4000001,
+     "nb": 100
+    },
+    {
+     "nom": "Gobelin",
+     "id": 4000002,
+     "nb": 44
+    },
+    {
+     "nom": "Sapeur",
+     "id": 4000004,
+     "nb": 8
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de guérison",
+     "id": 26000001,
+     "nb": 2
+    }
+   ],
+   "engin": null,
+   "heros": [
+    "Roi des barbares",
+    "Reine des archères"
+   ],
+   "chateau": "Archères ou barbares ; sort de rage",
+   "strategie": "Farm de collecteurs : chercher des bases mortes (mines et collecteurs pleins hors des remparts). Petits groupes de barbares puis d'archères devant chaque collecteur, gobelins vers les réserves ouvertes. Pas cher et très rapide à entraîner ; viser 50 % ou le butin, pas les étoiles.",
+   "jouable": false,
+   "recette": "FARM BARCH",
+   "lien": "u80x0-100x1-44x2-8x4s3x2-2x1"
+  },
+  {
+   "id": "barch_hdv11",
+   "nom": "Barbares + archères + gobelins (barch)",
+   "hdv_min": 11,
+   "hdv_max": 11,
+   "usage": "farm",
+   "troupes": [
+    {
+     "nom": "Barbare",
+     "id": 4000000,
+     "nb": 80
+    },
+    {
+     "nom": "Archères",
+     "id": 4000001,
+     "nb": 120
+    },
+    {
+     "nom": "Gobelin",
+     "id": 4000002,
+     "nb": 44
+    },
+    {
+     "nom": "Sapeur",
+     "id": 4000004,
+     "nb": 8
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de guérison",
+     "id": 26000001,
+     "nb": 2
+    }
+   ],
+   "engin": null,
+   "heros": [
+    "Roi des barbares",
+    "Reine des archères",
+    "Grand gardien"
+   ],
+   "chateau": "Archères ou barbares ; sort de rage",
+   "strategie": "Farm de collecteurs : chercher des bases mortes (mines et collecteurs pleins hors des remparts). Petits groupes de barbares puis d'archères devant chaque collecteur, gobelins vers les réserves ouvertes. Pas cher et très rapide à entraîner ; viser 50 % ou le butin, pas les étoiles.",
+   "jouable": false,
+   "recette": "FARM BARCH",
+   "lien": "u80x0-120x1-44x2-8x4s3x2-2x1"
+  },
+  {
+   "id": "barch_hdv12",
+   "nom": "Barbares + archères + gobelins (barch)",
+   "hdv_min": 12,
+   "hdv_max": 12,
+   "usage": "farm",
+   "troupes": [
+    {
+     "nom": "Barbare",
+     "id": 4000000,
+     "nb": 80
+    },
+    {
+     "nom": "Archères",
+     "id": 4000001,
+     "nb": 140
+    },
+    {
+     "nom": "Gobelin",
+     "id": 4000002,
+     "nb": 44
+    },
+    {
+     "nom": "Sapeur",
+     "id": 4000004,
+     "nb": 8
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de guérison",
+     "id": 26000001,
+     "nb": 2
+    }
+   ],
+   "engin": null,
+   "heros": [
+    "Roi des barbares",
+    "Reine des archères",
+    "Grand gardien"
+   ],
+   "chateau": "Archères ou barbares ; sort de rage",
+   "strategie": "Farm de collecteurs : chercher des bases mortes (mines et collecteurs pleins hors des remparts). Petits groupes de barbares puis d'archères devant chaque collecteur, gobelins vers les réserves ouvertes. Pas cher et très rapide à entraîner ; viser 50 % ou le butin, pas les étoiles.",
+   "jouable": false,
+   "recette": "FARM BARCH",
+   "lien": "u80x0-140x1-44x2-8x4s3x2-2x1"
+  },
+  {
+   "id": "barch_hdv13_14",
+   "nom": "Barbares + archères + gobelins (barch)",
+   "hdv_min": 13,
+   "hdv_max": 14,
+   "usage": "farm",
+   "troupes": [
+    {
+     "nom": "Barbare",
+     "id": 4000000,
+     "nb": 80
+    },
+    {
+     "nom": "Archères",
+     "id": 4000001,
+     "nb": 160
+    },
+    {
+     "nom": "Gobelin",
+     "id": 4000002,
+     "nb": 44
+    },
+    {
+     "nom": "Sapeur",
+     "id": 4000004,
+     "nb": 8
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de guérison",
+     "id": 26000001,
+     "nb": 2
+    }
+   ],
+   "engin": null,
+   "heros": [
+    "Roi des barbares",
+    "Reine des archères",
+    "Grand gardien",
+    "Championne royale"
+   ],
+   "chateau": "Archères ou barbares ; sort de rage",
+   "strategie": "Farm de collecteurs : chercher des bases mortes (mines et collecteurs pleins hors des remparts). Petits groupes de barbares puis d'archères devant chaque collecteur, gobelins vers les réserves ouvertes. Pas cher et très rapide à entraîner ; viser 50 % ou le butin, pas les étoiles.",
+   "jouable": false,
+   "recette": "FARM BARCH",
+   "lien": "u80x0-160x1-44x2-8x4s3x2-2x1"
+  },
+  {
+   "id": "barch_hdv15_16",
+   "nom": "Barbares + archères + gobelins (barch)",
+   "hdv_min": 15,
+   "hdv_max": 16,
+   "usage": "farm",
+   "troupes": [
+    {
+     "nom": "Barbare",
+     "id": 4000000,
+     "nb": 80
+    },
+    {
+     "nom": "Archères",
+     "id": 4000001,
+     "nb": 180
+    },
+    {
+     "nom": "Gobelin",
+     "id": 4000002,
+     "nb": 44
+    },
+    {
+     "nom": "Sapeur",
+     "id": 4000004,
+     "nb": 8
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de guérison",
+     "id": 26000001,
+     "nb": 2
+    }
+   ],
+   "engin": null,
+   "heros": [
+    "Roi des barbares",
+    "Reine des archères",
+    "Grand gardien",
+    "Championne royale"
+   ],
+   "chateau": "Archères ou barbares ; sort de rage",
+   "strategie": "Farm de collecteurs : chercher des bases mortes (mines et collecteurs pleins hors des remparts). Petits groupes de barbares puis d'archères devant chaque collecteur, gobelins vers les réserves ouvertes. Pas cher et très rapide à entraîner ; viser 50 % ou le butin, pas les étoiles.",
+   "jouable": false,
+   "recette": "FARM BARCH",
+   "lien": "u80x0-180x1-44x2-8x4s3x2-2x1"
+  },
+  {
+   "id": "barch_hdv17",
+   "nom": "Barbares + archères + gobelins (barch)",
+   "hdv_min": 17,
+   "hdv_max": 17,
+   "usage": "farm",
+   "troupes": [
+    {
+     "nom": "Barbare",
+     "id": 4000000,
+     "nb": 80
+    },
+    {
+     "nom": "Archères",
+     "id": 4000001,
+     "nb": 200
+    },
+    {
+     "nom": "Gobelin",
+     "id": 4000002,
+     "nb": 44
+    },
+    {
+     "nom": "Sapeur",
+     "id": 4000004,
+     "nb": 8
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de guérison",
+     "id": 26000001,
+     "nb": 2
+    }
+   ],
+   "engin": null,
+   "heros": [
+    "Roi des barbares",
+    "Reine des archères",
+    "Grand gardien",
+    "Championne royale"
+   ],
+   "chateau": "Archères ou barbares ; sort de rage",
+   "strategie": "Farm de collecteurs : chercher des bases mortes (mines et collecteurs pleins hors des remparts). Petits groupes de barbares puis d'archères devant chaque collecteur, gobelins vers les réserves ouvertes. Pas cher et très rapide à entraîner ; viser 50 % ou le butin, pas les étoiles.",
+   "jouable": false,
+   "recette": "FARM BARCH",
+   "lien": "u80x0-200x1-44x2-8x4s3x2-2x1"
+  },
+  {
+   "id": "bebes_dragons_hdv10",
+   "nom": "Bébés dragons + gargouilles",
+   "hdv_min": 10,
+   "hdv_max": 10,
+   "usage": "farm",
+   "troupes": [
+    {
+     "nom": "Bébé dragon",
+     "id": 4000023,
+     "nb": 22
+    },
+    {
+     "nom": "Gargouille",
+     "id": 4000010,
+     "nb": 10
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 2
+    },
+    {
+     "nom": "Sort de précipitation",
+     "id": 26000011,
+     "nb": 3
+    }
+   ],
+   "engin": null,
+   "heros": [
+    "Reine des archères",
+    "Prince gargouille"
+   ],
+   "chateau": "Bébés dragons ou ballons ; sort de gel",
+   "strategie": "Bébés dragons en éventail autour de la base (ils s'enragent seuls quand ils sont isolés), gargouilles pour finir les bords. Bon pour farm l'or et l'élixir des collecteurs et réserves extérieurs.",
+   "jouable": false,
+   "recette": "BEBES DRAGONS",
+   "lien": "u22x23-10x10s3x2-2x5-3x11"
+  },
+  {
+   "id": "bebes_dragons_hdv11",
+   "nom": "Bébés dragons + gargouilles",
+   "hdv_min": 11,
+   "hdv_max": 11,
+   "usage": "farm",
+   "troupes": [
+    {
+     "nom": "Bébé dragon",
+     "id": 4000023,
+     "nb": 24
+    },
+    {
+     "nom": "Gargouille",
+     "id": 4000010,
+     "nb": 10
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 2
+    },
+    {
+     "nom": "Sort de précipitation",
+     "id": 26000011,
+     "nb": 3
+    }
+   ],
+   "engin": null,
+   "heros": [
+    "Reine des archères",
+    "Grand gardien",
+    "Prince gargouille"
+   ],
+   "chateau": "Bébés dragons ou ballons ; sort de gel",
+   "strategie": "Bébés dragons en éventail autour de la base (ils s'enragent seuls quand ils sont isolés), gargouilles pour finir les bords. Bon pour farm l'or et l'élixir des collecteurs et réserves extérieurs.",
+   "jouable": false,
+   "recette": "BEBES DRAGONS",
+   "lien": "u24x23-10x10s3x2-2x5-3x11"
+  },
+  {
+   "id": "bebes_dragons_hdv12",
+   "nom": "Bébés dragons + gargouilles",
+   "hdv_min": 12,
+   "hdv_max": 12,
+   "usage": "farm",
+   "troupes": [
+    {
+     "nom": "Bébé dragon",
+     "id": 4000023,
+     "nb": 26
+    },
+    {
+     "nom": "Gargouille",
+     "id": 4000010,
+     "nb": 10
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 2
+    },
+    {
+     "nom": "Sort de précipitation",
+     "id": 26000011,
+     "nb": 3
+    }
+   ],
+   "engin": null,
+   "heros": [
+    "Reine des archères",
+    "Grand gardien",
+    "Prince gargouille"
+   ],
+   "chateau": "Bébés dragons ou ballons ; sort de gel",
+   "strategie": "Bébés dragons en éventail autour de la base (ils s'enragent seuls quand ils sont isolés), gargouilles pour finir les bords. Bon pour farm l'or et l'élixir des collecteurs et réserves extérieurs.",
+   "jouable": false,
+   "recette": "BEBES DRAGONS",
+   "lien": "u26x23-10x10s3x2-2x5-3x11"
+  },
+  {
+   "id": "bebes_dragons_hdv13_14",
+   "nom": "Bébés dragons + gargouilles",
+   "hdv_min": 13,
+   "hdv_max": 14,
+   "usage": "farm",
+   "troupes": [
+    {
+     "nom": "Bébé dragon",
+     "id": 4000023,
+     "nb": 28
+    },
+    {
+     "nom": "Gargouille",
+     "id": 4000010,
+     "nb": 10
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 2
+    },
+    {
+     "nom": "Sort de précipitation",
+     "id": 26000011,
+     "nb": 3
+    }
+   ],
+   "engin": null,
+   "heros": [
+    "Reine des archères",
+    "Grand gardien",
+    "Championne royale",
+    "Prince gargouille"
+   ],
+   "chateau": "Bébés dragons ou ballons ; sort de gel",
+   "strategie": "Bébés dragons en éventail autour de la base (ils s'enragent seuls quand ils sont isolés), gargouilles pour finir les bords. Bon pour farm l'or et l'élixir des collecteurs et réserves extérieurs.",
+   "jouable": false,
+   "recette": "BEBES DRAGONS",
+   "lien": "u28x23-10x10s3x2-2x5-3x11"
+  },
+  {
+   "id": "bebes_dragons_hdv15_16",
+   "nom": "Bébés dragons + gargouilles",
+   "hdv_min": 15,
+   "hdv_max": 16,
+   "usage": "farm",
+   "troupes": [
+    {
+     "nom": "Bébé dragon",
+     "id": 4000023,
+     "nb": 30
+    },
+    {
+     "nom": "Gargouille",
+     "id": 4000010,
+     "nb": 10
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 2
+    },
+    {
+     "nom": "Sort de précipitation",
+     "id": 26000011,
+     "nb": 3
+    }
+   ],
+   "engin": null,
+   "heros": [
+    "Reine des archères",
+    "Grand gardien",
+    "Championne royale",
+    "Prince gargouille"
+   ],
+   "chateau": "Bébés dragons ou ballons ; sort de gel",
+   "strategie": "Bébés dragons en éventail autour de la base (ils s'enragent seuls quand ils sont isolés), gargouilles pour finir les bords. Bon pour farm l'or et l'élixir des collecteurs et réserves extérieurs.",
+   "jouable": false,
+   "recette": "BEBES DRAGONS",
+   "lien": "u30x23-10x10s3x2-2x5-3x11"
+  },
+  {
+   "id": "bebes_dragons_hdv17",
+   "nom": "Bébés dragons + gargouilles",
+   "hdv_min": 17,
+   "hdv_max": 17,
+   "usage": "farm",
+   "troupes": [
+    {
+     "nom": "Bébé dragon",
+     "id": 4000023,
+     "nb": 32
+    },
+    {
+     "nom": "Gargouille",
+     "id": 4000010,
+     "nb": 10
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 2
+    },
+    {
+     "nom": "Sort de précipitation",
+     "id": 26000011,
+     "nb": 3
+    }
+   ],
+   "engin": null,
+   "heros": [
+    "Reine des archères",
+    "Grand gardien",
+    "Championne royale",
+    "Prince gargouille"
+   ],
+   "chateau": "Bébés dragons ou ballons ; sort de gel",
+   "strategie": "Bébés dragons en éventail autour de la base (ils s'enragent seuls quand ils sont isolés), gargouilles pour finir les bords. Bon pour farm l'or et l'élixir des collecteurs et réserves extérieurs.",
+   "jouable": false,
+   "recette": "BEBES DRAGONS",
+   "lien": "u32x23-10x10s3x2-2x5-3x11"
+  },
+  {
+   "id": "dragons_ballons_hdv10",
+   "nom": "Dragons + ballons",
+   "hdv_min": 10,
+   "hdv_max": 10,
+   "usage": "farm+guerre",
+   "troupes": [
+    {
+     "nom": "Dragon",
+     "id": 4000008,
+     "nb": 10
+    },
+    {
+     "nom": "Ballon",
+     "id": 4000005,
+     "nb": 8
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 4
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 3
+    }
+   ],
+   "engin": null,
+   "heros": [
+    "Reine des archères",
+    "Prince gargouille"
+   ],
+   "chateau": "Dragon ou ballons ; sort de gel",
+   "strategie": "Ballons devant les défenses aériennes d'un côté, dragons en ligne derrière. Rages quand les dragons arrivent au cœur, gels sur les défenses aériennes et l'enfer. Simple et solide jusqu'à l'HDV 12, ensuite plutôt pour le farm.",
+   "jouable": false,
+   "recette": "DRAGONS",
+   "lien": "u10x8-8x5s4x2-3x5"
+  },
+  {
+   "id": "dragons_ballons_hdv11",
+   "nom": "Dragons + ballons",
+   "hdv_min": 11,
+   "hdv_max": 11,
+   "usage": "farm+guerre",
+   "troupes": [
+    {
+     "nom": "Dragon",
+     "id": 4000008,
+     "nb": 11
+    },
+    {
+     "nom": "Ballon",
+     "id": 4000005,
+     "nb": 8
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 4
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 3
+    }
+   ],
+   "engin": null,
+   "heros": [
+    "Reine des archères",
+    "Grand gardien",
+    "Prince gargouille"
+   ],
+   "chateau": "Dragon ou ballons ; sort de gel",
+   "strategie": "Ballons devant les défenses aériennes d'un côté, dragons en ligne derrière. Rages quand les dragons arrivent au cœur, gels sur les défenses aériennes et l'enfer. Simple et solide jusqu'à l'HDV 12, ensuite plutôt pour le farm.",
+   "jouable": false,
+   "recette": "DRAGONS",
+   "lien": "u11x8-8x5s4x2-3x5"
+  },
+  {
+   "id": "dragons_ballons_hdv12",
+   "nom": "Dragons + ballons",
+   "hdv_min": 12,
+   "hdv_max": 12,
+   "usage": "farm+guerre",
+   "troupes": [
+    {
+     "nom": "Dragon",
+     "id": 4000008,
+     "nb": 12
+    },
+    {
+     "nom": "Ballon",
+     "id": 4000005,
+     "nb": 8
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 4
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 3
+    }
+   ],
+   "engin": {
+    "nom": "Dirigeable de combat",
+    "id": 4000052
+   },
+   "heros": [
+    "Reine des archères",
+    "Grand gardien",
+    "Prince gargouille"
+   ],
+   "chateau": "Dragon ou ballons ; sort de gel",
+   "strategie": "Ballons devant les défenses aériennes d'un côté, dragons en ligne derrière. Rages quand les dragons arrivent au cœur, gels sur les défenses aériennes et l'enfer. Simple et solide jusqu'à l'HDV 12, ensuite plutôt pour le farm.",
+   "jouable": false,
+   "recette": "DRAGONS",
+   "lien": "u12x8-8x5-1x52s4x2-3x5"
+  },
+  {
+   "id": "dragons_ballons_hdv13_14",
+   "nom": "Dragons + ballons",
+   "hdv_min": 13,
+   "hdv_max": 14,
+   "usage": "farm+guerre",
+   "troupes": [
+    {
+     "nom": "Dragon",
+     "id": 4000008,
+     "nb": 12
+    },
+    {
+     "nom": "Ballon",
+     "id": 4000005,
+     "nb": 12
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 4
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 3
+    }
+   ],
+   "engin": {
+    "nom": "Dirigeable de combat",
+    "id": 4000052
+   },
+   "heros": [
+    "Reine des archères",
+    "Grand gardien",
+    "Championne royale",
+    "Prince gargouille"
+   ],
+   "chateau": "Dragon ou ballons ; sort de gel",
+   "strategie": "Ballons devant les défenses aériennes d'un côté, dragons en ligne derrière. Rages quand les dragons arrivent au cœur, gels sur les défenses aériennes et l'enfer. Simple et solide jusqu'à l'HDV 12, ensuite plutôt pour le farm.",
+   "jouable": false,
+   "recette": "DRAGONS",
+   "lien": "u12x8-12x5-1x52s4x2-3x5"
+  },
+  {
+   "id": "dragons_ballons_hdv15_16",
+   "nom": "Dragons + ballons",
+   "hdv_min": 15,
+   "hdv_max": 16,
+   "usage": "farm+guerre",
+   "troupes": [
+    {
+     "nom": "Dragon",
+     "id": 4000008,
+     "nb": 13
+    },
+    {
+     "nom": "Ballon",
+     "id": 4000005,
+     "nb": 12
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 4
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 3
+    }
+   ],
+   "engin": {
+    "nom": "Dirigeable de combat",
+    "id": 4000052
+   },
+   "heros": [
+    "Reine des archères",
+    "Grand gardien",
+    "Championne royale",
+    "Prince gargouille"
+   ],
+   "chateau": "Dragon ou ballons ; sort de gel",
+   "strategie": "Ballons devant les défenses aériennes d'un côté, dragons en ligne derrière. Rages quand les dragons arrivent au cœur, gels sur les défenses aériennes et l'enfer. Simple et solide jusqu'à l'HDV 12, ensuite plutôt pour le farm.",
+   "jouable": false,
+   "recette": "DRAGONS",
+   "lien": "u13x8-12x5-1x52s4x2-3x5"
+  },
+  {
+   "id": "dragons_ballons_hdv17",
+   "nom": "Dragons + ballons",
+   "hdv_min": 17,
+   "hdv_max": 17,
+   "usage": "farm+guerre",
+   "troupes": [
+    {
+     "nom": "Dragon",
+     "id": 4000008,
+     "nb": 14
+    },
+    {
+     "nom": "Ballon",
+     "id": 4000005,
+     "nb": 12
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 4
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 3
+    }
+   ],
+   "engin": {
+    "nom": "Dirigeable de combat",
+    "id": 4000052
+   },
+   "heros": [
+    "Reine des archères",
+    "Grand gardien",
+    "Championne royale",
+    "Prince gargouille"
+   ],
+   "chateau": "Dragon ou ballons ; sort de gel",
+   "strategie": "Ballons devant les défenses aériennes d'un côté, dragons en ligne derrière. Rages quand les dragons arrivent au cœur, gels sur les défenses aériennes et l'enfer. Simple et solide jusqu'à l'HDV 12, ensuite plutôt pour le farm.",
+   "jouable": false,
+   "recette": "DRAGONS",
+   "lien": "u14x8-12x5-1x52s4x2-3x5"
+  },
+  {
+   "id": "cochons_guerisseuses_hdv10",
+   "nom": "Chevaucheurs de cochon + guérisseuses",
+   "hdv_min": 10,
+   "hdv_max": 10,
+   "usage": "farm+guerre",
+   "troupes": [
+    {
+     "nom": "Chevaucheur de cochon",
+     "id": 4000011,
+     "nb": 30
+    },
+    {
+     "nom": "Guérisseuse",
+     "id": 4000007,
+     "nb": 4
+    },
+    {
+     "nom": "Sorcier",
+     "id": 4000006,
+     "nb": 6
+    },
+    {
+     "nom": "Sapeur",
+     "id": 4000004,
+     "nb": 5
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de guérison",
+     "id": 26000001,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 2
+    },
+    {
+     "nom": "Sort d'empoisonnement",
+     "id": 26000009,
+     "nb": 1
+    }
+   ],
+   "engin": null,
+   "heros": [
+    "Roi des barbares",
+    "Reine des archères"
+   ],
+   "chateau": "Chevaucheurs de cochon ou golem de glace ; sort de guérison",
+   "strategie": "Héros et sorciers nettoient un côté, puis les cochons par petits groupes avec les guérisseuses derrière. Guérisons sur les bombes géantes, rages au cœur, poison sur le château ennemi.",
+   "jouable": false,
+   "recette": "COCHONS",
+   "lien": "u30x11-4x7-6x6-5x4s3x1-2x2-1x9"
+  },
+  {
+   "id": "cochons_guerisseuses_hdv11",
+   "nom": "Chevaucheurs de cochon + guérisseuses",
+   "hdv_min": 11,
+   "hdv_max": 11,
+   "usage": "farm+guerre",
+   "troupes": [
+    {
+     "nom": "Chevaucheur de cochon",
+     "id": 4000011,
+     "nb": 34
+    },
+    {
+     "nom": "Guérisseuse",
+     "id": 4000007,
+     "nb": 4
+    },
+    {
+     "nom": "Sorcier",
+     "id": 4000006,
+     "nb": 6
+    },
+    {
+     "nom": "Sapeur",
+     "id": 4000004,
+     "nb": 5
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de guérison",
+     "id": 26000001,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 2
+    },
+    {
+     "nom": "Sort d'empoisonnement",
+     "id": 26000009,
+     "nb": 1
+    }
+   ],
+   "engin": null,
+   "heros": [
+    "Roi des barbares",
+    "Reine des archères",
+    "Grand gardien"
+   ],
+   "chateau": "Chevaucheurs de cochon ou golem de glace ; sort de guérison",
+   "strategie": "Héros et sorciers nettoient un côté, puis les cochons par petits groupes avec les guérisseuses derrière. Guérisons sur les bombes géantes, rages au cœur, poison sur le château ennemi.",
+   "jouable": false,
+   "recette": "COCHONS",
+   "lien": "u34x11-4x7-6x6-5x4s3x1-2x2-1x9"
+  },
+  {
+   "id": "cochons_guerisseuses_hdv12",
+   "nom": "Chevaucheurs de cochon + guérisseuses",
+   "hdv_min": 12,
+   "hdv_max": 12,
+   "usage": "farm+guerre",
+   "troupes": [
+    {
+     "nom": "Chevaucheur de cochon",
+     "id": 4000011,
+     "nb": 38
+    },
+    {
+     "nom": "Guérisseuse",
+     "id": 4000007,
+     "nb": 4
+    },
+    {
+     "nom": "Sorcier",
+     "id": 4000006,
+     "nb": 6
+    },
+    {
+     "nom": "Sapeur",
+     "id": 4000004,
+     "nb": 5
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de guérison",
+     "id": 26000001,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 2
+    },
+    {
+     "nom": "Sort d'empoisonnement",
+     "id": 26000009,
+     "nb": 1
+    }
+   ],
+   "engin": {
+    "nom": "Démolisseur",
+    "id": 4000051
+   },
+   "heros": [
+    "Roi des barbares",
+    "Reine des archères",
+    "Grand gardien"
+   ],
+   "chateau": "Chevaucheurs de cochon ou golem de glace ; sort de guérison",
+   "strategie": "Héros et sorciers nettoient un côté, puis les cochons par petits groupes avec les guérisseuses derrière. Guérisons sur les bombes géantes, rages au cœur, poison sur le château ennemi.",
+   "jouable": false,
+   "recette": "COCHONS",
+   "lien": "u38x11-4x7-6x6-5x4-1x51s3x1-2x2-1x9"
+  },
+  {
+   "id": "cochons_guerisseuses_hdv13_14",
+   "nom": "Chevaucheurs de cochon + guérisseuses",
+   "hdv_min": 13,
+   "hdv_max": 14,
+   "usage": "farm+guerre",
+   "troupes": [
+    {
+     "nom": "Chevaucheur de cochon",
+     "id": 4000011,
+     "nb": 42
+    },
+    {
+     "nom": "Guérisseuse",
+     "id": 4000007,
+     "nb": 4
+    },
+    {
+     "nom": "Sorcier",
+     "id": 4000006,
+     "nb": 6
+    },
+    {
+     "nom": "Sapeur",
+     "id": 4000004,
+     "nb": 5
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de guérison",
+     "id": 26000001,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 2
+    },
+    {
+     "nom": "Sort d'empoisonnement",
+     "id": 26000009,
+     "nb": 1
+    }
+   ],
+   "engin": {
+    "nom": "Lance-bûches",
+    "id": 4000087
+   },
+   "heros": [
+    "Roi des barbares",
+    "Reine des archères",
+    "Grand gardien",
+    "Championne royale"
+   ],
+   "chateau": "Chevaucheurs de cochon ou golem de glace ; sort de guérison",
+   "strategie": "Héros et sorciers nettoient un côté, puis les cochons par petits groupes avec les guérisseuses derrière. Guérisons sur les bombes géantes, rages au cœur, poison sur le château ennemi.",
+   "jouable": false,
+   "recette": "COCHONS",
+   "lien": "u42x11-4x7-6x6-5x4-1x87s3x1-2x2-1x9"
+  },
+  {
+   "id": "cochons_guerisseuses_hdv15_16",
+   "nom": "Chevaucheurs de cochon + guérisseuses",
+   "hdv_min": 15,
+   "hdv_max": 16,
+   "usage": "farm+guerre",
+   "troupes": [
+    {
+     "nom": "Chevaucheur de cochon",
+     "id": 4000011,
+     "nb": 46
+    },
+    {
+     "nom": "Guérisseuse",
+     "id": 4000007,
+     "nb": 4
+    },
+    {
+     "nom": "Sorcier",
+     "id": 4000006,
+     "nb": 6
+    },
+    {
+     "nom": "Sapeur",
+     "id": 4000004,
+     "nb": 5
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de guérison",
+     "id": 26000001,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 2
+    },
+    {
+     "nom": "Sort d'empoisonnement",
+     "id": 26000009,
+     "nb": 1
+    }
+   ],
+   "engin": {
+    "nom": "Lance-bûches",
+    "id": 4000087
+   },
+   "heros": [
+    "Roi des barbares",
+    "Reine des archères",
+    "Grand gardien",
+    "Championne royale"
+   ],
+   "chateau": "Chevaucheurs de cochon ou golem de glace ; sort de guérison",
+   "strategie": "Héros et sorciers nettoient un côté, puis les cochons par petits groupes avec les guérisseuses derrière. Guérisons sur les bombes géantes, rages au cœur, poison sur le château ennemi.",
+   "jouable": false,
+   "recette": "COCHONS",
+   "lien": "u46x11-4x7-6x6-5x4-1x87s3x1-2x2-1x9"
+  },
+  {
+   "id": "cochons_guerisseuses_hdv17",
+   "nom": "Chevaucheurs de cochon + guérisseuses",
+   "hdv_min": 17,
+   "hdv_max": 17,
+   "usage": "farm+guerre",
+   "troupes": [
+    {
+     "nom": "Chevaucheur de cochon",
+     "id": 4000011,
+     "nb": 50
+    },
+    {
+     "nom": "Guérisseuse",
+     "id": 4000007,
+     "nb": 4
+    },
+    {
+     "nom": "Sorcier",
+     "id": 4000006,
+     "nb": 6
+    },
+    {
+     "nom": "Sapeur",
+     "id": 4000004,
+     "nb": 5
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de guérison",
+     "id": 26000001,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 2
+    },
+    {
+     "nom": "Sort d'empoisonnement",
+     "id": 26000009,
+     "nb": 1
+    }
+   ],
+   "engin": {
+    "nom": "Lance-bûches",
+    "id": 4000087
+   },
+   "heros": [
+    "Roi des barbares",
+    "Reine des archères",
+    "Grand gardien",
+    "Championne royale"
+   ],
+   "chateau": "Chevaucheurs de cochon ou golem de glace ; sort de guérison",
+   "strategie": "Héros et sorciers nettoient un côté, puis les cochons par petits groupes avec les guérisseuses derrière. Guérisons sur les bombes géantes, rages au cœur, poison sur le château ennemi.",
+   "jouable": false,
+   "recette": "COCHONS",
+   "lien": "u50x11-4x7-6x6-5x4-1x87s3x1-2x2-1x9"
+  },
+  {
+   "id": "golems_sorcieres_hdv10",
+   "nom": "Golems + sorcières (GoWiWi)",
+   "hdv_min": 10,
+   "hdv_max": 10,
+   "usage": "farm+guerre",
+   "troupes": [
+    {
+     "nom": "Golem",
+     "id": 4000013,
+     "nb": 2
+    },
+    {
+     "nom": "Sorcière",
+     "id": 4000015,
+     "nb": 10
+    },
+    {
+     "nom": "Sorcier",
+     "id": 4000006,
+     "nb": 12
+    },
+    {
+     "nom": "Sapeur",
+     "id": 4000004,
+     "nb": 6
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 2
+    },
+    {
+     "nom": "Sort sismique",
+     "id": 26000010,
+     "nb": 3
+    }
+   ],
+   "engin": null,
+   "heros": [
+    "Roi des barbares",
+    "Reine des archères"
+   ],
+   "chateau": "Sorcières ou golem de glace ; sort de gel",
+   "strategie": "Golems devant, sapeurs pour ouvrir les remparts, sorcières et sorciers derrière. Séismes sur les remparts du cœur, rage quand les sorcières entrent, gel sur l'enfer et la tour des sorciers.",
+   "jouable": false,
+   "recette": "GOWIWI",
+   "lien": "u2x13-10x15-12x6-6x4s3x2-2x5-3x10"
+  },
+  {
+   "id": "golems_sorcieres_hdv11",
+   "nom": "Golems + sorcières (GoWiWi)",
+   "hdv_min": 11,
+   "hdv_max": 11,
+   "usage": "farm+guerre",
+   "troupes": [
+    {
+     "nom": "Golem",
+     "id": 4000013,
+     "nb": 2
+    },
+    {
+     "nom": "Sorcière",
+     "id": 4000015,
+     "nb": 10
+    },
+    {
+     "nom": "Sorcier",
+     "id": 4000006,
+     "nb": 17
+    },
+    {
+     "nom": "Sapeur",
+     "id": 4000004,
+     "nb": 6
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 2
+    },
+    {
+     "nom": "Sort sismique",
+     "id": 26000010,
+     "nb": 3
+    }
+   ],
+   "engin": null,
+   "heros": [
+    "Roi des barbares",
+    "Reine des archères",
+    "Grand gardien"
+   ],
+   "chateau": "Sorcières ou golem de glace ; sort de gel",
+   "strategie": "Golems devant, sapeurs pour ouvrir les remparts, sorcières et sorciers derrière. Séismes sur les remparts du cœur, rage quand les sorcières entrent, gel sur l'enfer et la tour des sorciers.",
+   "jouable": false,
+   "recette": "GOWIWI",
+   "lien": "u2x13-10x15-17x6-6x4s3x2-2x5-3x10"
+  },
+  {
+   "id": "yetis_sorcieres_hdv12",
+   "nom": "Yétis + sorcières",
+   "hdv_min": 12,
+   "hdv_max": 12,
+   "usage": "guerre",
+   "troupes": [
+    {
+     "nom": "Yéti",
+     "id": 4000053,
+     "nb": 8
+    },
+    {
+     "nom": "Sorcière",
+     "id": 4000015,
+     "nb": 8
+    },
+    {
+     "nom": "Golem",
+     "id": 4000013,
+     "nb": 1
+    },
+    {
+     "nom": "Sapeur",
+     "id": 4000004,
+     "nb": 5
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 2
+    },
+    {
+     "nom": "Sort sismique",
+     "id": 26000010,
+     "nb": 3
+    }
+   ],
+   "engin": {
+    "nom": "Démolisseur",
+    "id": 4000051
+   },
+   "heros": [
+    "Roi des barbares",
+    "Reine des archères",
+    "Grand gardien"
+   ],
+   "chateau": "Yéti ou golem de glace ; sort de rage",
+   "strategie": "Golem et sapeurs ouvrent, yétis en ligne derrière, sorcières pour les soutenir. Séismes sur les remparts du cœur, rage sur les yétis, gel sur l'aigle et les tours de l'enfer.",
+   "jouable": false,
+   "recette": "YETIS",
+   "lien": "u8x53-8x15-1x13-5x4-1x51s3x2-2x5-3x10"
+  },
+  {
+   "id": "yetis_sorcieres_hdv13_14",
+   "nom": "Yétis + sorcières",
+   "hdv_min": 13,
+   "hdv_max": 14,
+   "usage": "guerre",
+   "troupes": [
+    {
+     "nom": "Yéti",
+     "id": 4000053,
+     "nb": 9
+    },
+    {
+     "nom": "Sorcière",
+     "id": 4000015,
+     "nb": 8
+    },
+    {
+     "nom": "Golem",
+     "id": 4000013,
+     "nb": 1
+    },
+    {
+     "nom": "Sapeur",
+     "id": 4000004,
+     "nb": 6
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 2
+    },
+    {
+     "nom": "Sort sismique",
+     "id": 26000010,
+     "nb": 3
+    }
+   ],
+   "engin": {
+    "nom": "Caserne de siège",
+    "id": 4000075
+   },
+   "heros": [
+    "Roi des barbares",
+    "Reine des archères",
+    "Grand gardien",
+    "Championne royale"
+   ],
+   "chateau": "Yéti ou golem de glace ; sort de rage",
+   "strategie": "Golem et sapeurs ouvrent, yétis en ligne derrière, sorcières pour les soutenir. Séismes sur les remparts du cœur, rage sur les yétis, gel sur l'aigle et les tours de l'enfer.",
+   "jouable": false,
+   "recette": "YETIS",
+   "lien": "u9x53-8x15-1x13-6x4-1x75s3x2-2x5-3x10"
+  },
+  {
+   "id": "yetis_sorcieres_hdv15_16",
+   "nom": "Yétis + sorcières",
+   "hdv_min": 15,
+   "hdv_max": 16,
+   "usage": "guerre",
+   "troupes": [
+    {
+     "nom": "Yéti",
+     "id": 4000053,
+     "nb": 10
+    },
+    {
+     "nom": "Sorcière",
+     "id": 4000015,
+     "nb": 8
+    },
+    {
+     "nom": "Golem",
+     "id": 4000013,
+     "nb": 1
+    },
+    {
+     "nom": "Sapeur",
+     "id": 4000004,
+     "nb": 7
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 2
+    },
+    {
+     "nom": "Sort sismique",
+     "id": 26000010,
+     "nb": 3
+    }
+   ],
+   "engin": {
+    "nom": "Caserne de siège",
+    "id": 4000075
+   },
+   "heros": [
+    "Roi des barbares",
+    "Reine des archères",
+    "Grand gardien",
+    "Championne royale"
+   ],
+   "chateau": "Yéti ou golem de glace ; sort de rage",
+   "strategie": "Golem et sapeurs ouvrent, yétis en ligne derrière, sorcières pour les soutenir. Séismes sur les remparts du cœur, rage sur les yétis, gel sur l'aigle et les tours de l'enfer.",
+   "jouable": false,
+   "recette": "YETIS",
+   "lien": "u10x53-8x15-1x13-7x4-1x75s3x2-2x5-3x10"
+  },
+  {
+   "id": "yetis_sorcieres_hdv17",
+   "nom": "Yétis + sorcières",
+   "hdv_min": 17,
+   "hdv_max": 17,
+   "usage": "guerre",
+   "troupes": [
+    {
+     "nom": "Yéti",
+     "id": 4000053,
+     "nb": 11
+    },
+    {
+     "nom": "Sorcière",
+     "id": 4000015,
+     "nb": 8
+    },
+    {
+     "nom": "Golem",
+     "id": 4000013,
+     "nb": 1
+    },
+    {
+     "nom": "Sapeur",
+     "id": 4000004,
+     "nb": 8
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 2
+    },
+    {
+     "nom": "Sort sismique",
+     "id": 26000010,
+     "nb": 3
+    }
+   ],
+   "engin": {
+    "nom": "Caserne de siège",
+    "id": 4000075
+   },
+   "heros": [
+    "Roi des barbares",
+    "Reine des archères",
+    "Grand gardien",
+    "Championne royale"
+   ],
+   "chateau": "Yéti ou golem de glace ; sort de rage",
+   "strategie": "Golem et sapeurs ouvrent, yétis en ligne derrière, sorcières pour les soutenir. Séismes sur les remparts du cœur, rage sur les yétis, gel sur l'aigle et les tours de l'enfer.",
+   "jouable": false,
+   "recette": "YETIS",
+   "lien": "u11x53-8x15-1x13-8x4-1x75s3x2-2x5-3x10"
+  },
+  {
+   "id": "chevaucheurs_dragon_hdv13_14",
+   "nom": "Chevaucheurs de dragon + bébés dragons",
+   "hdv_min": 13,
+   "hdv_max": 14,
+   "usage": "farm+guerre",
+   "troupes": [
+    {
+     "nom": "Chevaucheur de dragon",
+     "id": 4000065,
+     "nb": 8
+    },
+    {
+     "nom": "Bébé dragon",
+     "id": 4000023,
+     "nb": 10
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de chauves-souris",
+     "id": 26000028,
+     "nb": 2
+    }
+   ],
+   "engin": {
+    "nom": "Dirigeable de combat",
+    "id": 4000052
+   },
+   "heros": [
+    "Reine des archères",
+    "Grand gardien",
+    "Championne royale",
+    "Prince gargouille"
+   ],
+   "chateau": "Chevaucheur de dragon ou bébés dragons ; sort de gel",
+   "strategie": "Bébés dragons sur un bord pour dégager, chevaucheurs de dragon en ligne visant les défenses. Rages au cœur, gels sur les défenses aériennes et l'aigle, chauves-souris sur le coin restant.",
+   "jouable": false,
+   "recette": "DRAG RIDERS",
+   "lien": "u8x65-10x23-1x52s3x2-3x5-2x28"
+  },
+  {
+   "id": "chevaucheurs_dragon_hdv15_16",
+   "nom": "Chevaucheurs de dragon + bébés dragons",
+   "hdv_min": 15,
+   "hdv_max": 16,
+   "usage": "farm+guerre",
+   "troupes": [
+    {
+     "nom": "Chevaucheur de dragon",
+     "id": 4000065,
+     "nb": 8
+    },
+    {
+     "nom": "Bébé dragon",
+     "id": 4000023,
+     "nb": 12
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de chauves-souris",
+     "id": 26000028,
+     "nb": 2
+    }
+   ],
+   "engin": {
+    "nom": "Dirigeable de combat",
+    "id": 4000052
+   },
+   "heros": [
+    "Reine des archères",
+    "Grand gardien",
+    "Championne royale",
+    "Prince gargouille"
+   ],
+   "chateau": "Chevaucheur de dragon ou bébés dragons ; sort de gel",
+   "strategie": "Bébés dragons sur un bord pour dégager, chevaucheurs de dragon en ligne visant les défenses. Rages au cœur, gels sur les défenses aériennes et l'aigle, chauves-souris sur le coin restant.",
+   "jouable": false,
+   "recette": "DRAG RIDERS",
+   "lien": "u8x65-12x23-1x52s3x2-3x5-2x28"
+  },
+  {
+   "id": "chevaucheurs_dragon_hdv17",
+   "nom": "Chevaucheurs de dragon + bébés dragons",
+   "hdv_min": 17,
+   "hdv_max": 17,
+   "usage": "farm+guerre",
+   "troupes": [
+    {
+     "nom": "Chevaucheur de dragon",
+     "id": 4000065,
+     "nb": 10
+    },
+    {
+     "nom": "Bébé dragon",
+     "id": 4000023,
+     "nb": 9
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de chauves-souris",
+     "id": 26000028,
+     "nb": 2
+    }
+   ],
+   "engin": {
+    "nom": "Dirigeable de combat",
+    "id": 4000052
+   },
+   "heros": [
+    "Reine des archères",
+    "Grand gardien",
+    "Championne royale",
+    "Prince gargouille"
+   ],
+   "chateau": "Chevaucheur de dragon ou bébés dragons ; sort de gel",
+   "strategie": "Bébés dragons sur un bord pour dégager, chevaucheurs de dragon en ligne visant les défenses. Rages au cœur, gels sur les défenses aériennes et l'aigle, chauves-souris sur le coin restant.",
+   "jouable": false,
+   "recette": "DRAG RIDERS",
+   "lien": "u10x65-9x23-1x52s3x2-3x5-2x28"
+  },
+  {
+   "id": "lavaloon_hdv10",
+   "nom": "Lavaloon (molosses + ballons)",
+   "hdv_min": 10,
+   "hdv_max": 10,
+   "usage": "guerre",
+   "troupes": [
+    {
+     "nom": "Molosse de lave",
+     "id": 4000017,
+     "nb": 2
+    },
+    {
+     "nom": "Ballon",
+     "id": 4000005,
+     "nb": 32
+    },
+    {
+     "nom": "Gargouille",
+     "id": 4000010,
+     "nb": 10
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de précipitation",
+     "id": 26000011,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 2
+    }
+   ],
+   "engin": null,
+   "heros": [
+    "Reine des archères",
+    "Prince gargouille"
+   ],
+   "chateau": "Molosse de lave ou ballons ; sort de gel",
+   "strategie": "Molosses sur les défenses aériennes, ballons en ligne juste derrière, gargouilles pour finir. Précipitations et rages sur le chemin des ballons, gels sur les tours de l'enfer. Compo de guerre.",
+   "jouable": false,
+   "recette": "LAVALOON",
+   "lien": "u2x17-32x5-10x10s3x2-3x11-2x5"
+  },
+  {
+   "id": "lavaloon_hdv11",
+   "nom": "Lavaloon (molosses + ballons)",
+   "hdv_min": 11,
+   "hdv_max": 11,
+   "usage": "guerre",
+   "troupes": [
+    {
+     "nom": "Molosse de lave",
+     "id": 4000017,
+     "nb": 2
+    },
+    {
+     "nom": "Ballon",
+     "id": 4000005,
+     "nb": 36
+    },
+    {
+     "nom": "Gargouille",
+     "id": 4000010,
+     "nb": 10
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de précipitation",
+     "id": 26000011,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 2
+    }
+   ],
+   "engin": null,
+   "heros": [
+    "Reine des archères",
+    "Grand gardien",
+    "Prince gargouille"
+   ],
+   "chateau": "Molosse de lave ou ballons ; sort de gel",
+   "strategie": "Molosses sur les défenses aériennes, ballons en ligne juste derrière, gargouilles pour finir. Précipitations et rages sur le chemin des ballons, gels sur les tours de l'enfer. Compo de guerre.",
+   "jouable": false,
+   "recette": "LAVALOON",
+   "lien": "u2x17-36x5-10x10s3x2-3x11-2x5"
+  },
+  {
+   "id": "lavaloon_hdv12",
+   "nom": "Lavaloon (molosses + ballons)",
+   "hdv_min": 12,
+   "hdv_max": 12,
+   "usage": "guerre",
+   "troupes": [
+    {
+     "nom": "Molosse de lave",
+     "id": 4000017,
+     "nb": 2
+    },
+    {
+     "nom": "Ballon",
+     "id": 4000005,
+     "nb": 40
+    },
+    {
+     "nom": "Gargouille",
+     "id": 4000010,
+     "nb": 10
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de précipitation",
+     "id": 26000011,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 2
+    }
+   ],
+   "engin": {
+    "nom": "Dirigeable de combat",
+    "id": 4000052
+   },
+   "heros": [
+    "Reine des archères",
+    "Grand gardien",
+    "Prince gargouille"
+   ],
+   "chateau": "Molosse de lave ou ballons ; sort de gel",
+   "strategie": "Molosses sur les défenses aériennes, ballons en ligne juste derrière, gargouilles pour finir. Précipitations et rages sur le chemin des ballons, gels sur les tours de l'enfer. Compo de guerre.",
+   "jouable": false,
+   "recette": "LAVALOON",
+   "lien": "u2x17-40x5-10x10-1x52s3x2-3x11-2x5"
+  },
+  {
+   "id": "lavaloon_hdv13_14",
+   "nom": "Lavaloon (molosses + ballons)",
+   "hdv_min": 13,
+   "hdv_max": 14,
+   "usage": "guerre",
+   "troupes": [
+    {
+     "nom": "Molosse de lave",
+     "id": 4000017,
+     "nb": 2
+    },
+    {
+     "nom": "Ballon",
+     "id": 4000005,
+     "nb": 44
+    },
+    {
+     "nom": "Gargouille",
+     "id": 4000010,
+     "nb": 10
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de précipitation",
+     "id": 26000011,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 2
+    }
+   ],
+   "engin": {
+    "nom": "Dirigeable de combat",
+    "id": 4000052
+   },
+   "heros": [
+    "Reine des archères",
+    "Grand gardien",
+    "Championne royale",
+    "Prince gargouille"
+   ],
+   "chateau": "Molosse de lave ou ballons ; sort de gel",
+   "strategie": "Molosses sur les défenses aériennes, ballons en ligne juste derrière, gargouilles pour finir. Précipitations et rages sur le chemin des ballons, gels sur les tours de l'enfer. Compo de guerre.",
+   "jouable": false,
+   "recette": "LAVALOON",
+   "lien": "u2x17-44x5-10x10-1x52s3x2-3x11-2x5"
+  },
+  {
+   "id": "lavaloon_hdv15_16",
+   "nom": "Lavaloon (molosses + ballons)",
+   "hdv_min": 15,
+   "hdv_max": 16,
+   "usage": "guerre",
+   "troupes": [
+    {
+     "nom": "Molosse de lave",
+     "id": 4000017,
+     "nb": 2
+    },
+    {
+     "nom": "Ballon",
+     "id": 4000005,
+     "nb": 48
+    },
+    {
+     "nom": "Gargouille",
+     "id": 4000010,
+     "nb": 10
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de précipitation",
+     "id": 26000011,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 2
+    }
+   ],
+   "engin": {
+    "nom": "Dirigeable de combat",
+    "id": 4000052
+   },
+   "heros": [
+    "Reine des archères",
+    "Grand gardien",
+    "Championne royale",
+    "Prince gargouille"
+   ],
+   "chateau": "Molosse de lave ou ballons ; sort de gel",
+   "strategie": "Molosses sur les défenses aériennes, ballons en ligne juste derrière, gargouilles pour finir. Précipitations et rages sur le chemin des ballons, gels sur les tours de l'enfer. Compo de guerre.",
+   "jouable": false,
+   "recette": "LAVALOON",
+   "lien": "u2x17-48x5-10x10-1x52s3x2-3x11-2x5"
+  },
+  {
+   "id": "lavaloon_hdv17",
+   "nom": "Lavaloon (molosses + ballons)",
+   "hdv_min": 17,
+   "hdv_max": 17,
+   "usage": "guerre",
+   "troupes": [
+    {
+     "nom": "Molosse de lave",
+     "id": 4000017,
+     "nb": 2
+    },
+    {
+     "nom": "Ballon",
+     "id": 4000005,
+     "nb": 52
+    },
+    {
+     "nom": "Gargouille",
+     "id": 4000010,
+     "nb": 10
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de précipitation",
+     "id": 26000011,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 2
+    }
+   ],
+   "engin": {
+    "nom": "Dirigeable de combat",
+    "id": 4000052
+   },
+   "heros": [
+    "Reine des archères",
+    "Grand gardien",
+    "Championne royale",
+    "Prince gargouille"
+   ],
+   "chateau": "Molosse de lave ou ballons ; sort de gel",
+   "strategie": "Molosses sur les défenses aériennes, ballons en ligne juste derrière, gargouilles pour finir. Précipitations et rages sur le chemin des ballons, gels sur les tours de l'enfer. Compo de guerre.",
+   "jouable": false,
+   "recette": "LAVALOON",
+   "lien": "u2x17-52x5-10x10-1x52s3x2-3x11-2x5"
+  },
+  {
+   "id": "cavalieres_druides_hdv15_16",
+   "nom": "Cavalières sylvestres + druides",
+   "hdv_min": 15,
+   "hdv_max": 16,
+   "usage": "guerre",
+   "troupes": [
+    {
+     "nom": "Cavalière sylvestre",
+     "id": 4000110,
+     "nb": 10
+    },
+    {
+     "nom": "Druide",
+     "id": 4000123,
+     "nb": 5
+    },
+    {
+     "nom": "Valkyrie",
+     "id": 4000012,
+     "nb": 5
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de floraison",
+     "id": 26000070,
+     "nb": 1
+    }
+   ],
+   "engin": {
+    "nom": "Caserne de siège",
+    "id": 4000075
+   },
+   "heros": [
+    "Roi des barbares",
+    "Reine des archères",
+    "Grand gardien",
+    "Championne royale"
+   ],
+   "chateau": "Cavalières sylvestres ou valkyries ; sort de gel",
+   "strategie": "Cavalières en ligne (elles cassent les remparts), druides derrière pour soigner, valkyries pour nettoyer. Floraison ou rage au cœur, gels sur les tours de l'enfer et le monolithe. Compo de guerre.",
+   "jouable": false,
+   "recette": "CAVALIERES",
+   "lien": "u10x110-5x123-5x12-1x75s3x2-3x5-1x70"
+  },
+  {
+   "id": "cavalieres_druides_hdv17",
+   "nom": "Cavalières sylvestres + druides",
+   "hdv_min": 17,
+   "hdv_max": 17,
+   "usage": "guerre",
+   "troupes": [
+    {
+     "nom": "Cavalière sylvestre",
+     "id": 4000110,
+     "nb": 11
+    },
+    {
+     "nom": "Druide",
+     "id": 4000123,
+     "nb": 5
+    },
+    {
+     "nom": "Valkyrie",
+     "id": 4000012,
+     "nb": 5
+    }
+   ],
+   "sorts": [
+    {
+     "nom": "Sort de rage",
+     "id": 26000002,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de gel",
+     "id": 26000005,
+     "nb": 3
+    },
+    {
+     "nom": "Sort de floraison",
+     "id": 26000070,
+     "nb": 1
+    }
+   ],
+   "engin": {
+    "nom": "Caserne de siège",
+    "id": 4000075
+   },
+   "heros": [
+    "Roi des barbares",
+    "Reine des archères",
+    "Grand gardien",
+    "Championne royale"
+   ],
+   "chateau": "Cavalières sylvestres ou valkyries ; sort de gel",
+   "strategie": "Cavalières en ligne (elles cassent les remparts), druides derrière pour soigner, valkyries pour nettoyer. Floraison ou rage au cœur, gels sur les tours de l'enfer et le monolithe. Compo de guerre.",
+   "jouable": false,
+   "recette": "CAVALIERES",
+   "lien": "u11x110-5x123-5x12-1x75s3x2-3x5-1x70"
+  }
+ ]
+}

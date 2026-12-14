@@ -1,0 +1,182 @@
+/* Schéma de l'analyse du compte (analyse.js) : mêmes surfaces unies et couleurs que l'interface (style.css).
+   Tout est préfixé .ana- : ce fichier ne touche pas au reste de l'interface. Repris tel quel dans la page autonome
+   des rapports (analyse.page_html) : aucune image externe, aucun dessin d'objet du jeu (ressources = pastilles de
+   texte ; bâtiments = image officielle fournie par l'interface, sinon rien). */
+.ana {
+  --ana-titre: "CoC Titre", "Supercell-Magic", "Segoe UI Black", "Arial Black", sans-serif;
+  --ana-texte: "Segoe UI", system-ui, sans-serif;
+  --ana-carte: #fffdf9;
+  --ana-creux: #efe7da;
+  --ana-bord: #ddd0bf;
+  --ana-bord-ctl: #8a7a6a;
+  --ana-encre: #2b211a;
+  --ana-doux: #5c4d40;
+  --ana-entete: #3b332e;
+  display: grid;
+  gap: 16px;
+  font: 15px/1.45 var(--ana-texte);
+  color: var(--ana-encre);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  container-type: inline-size;                         /* mise en page selon la place du panneau, pas de l'écran */
+}
+.ana *, .ana *::before, .ana *::after { box-sizing: border-box; }
+
+/* ---------- blocs et titres ---------- */
+.ana-bloc {
+  margin: 0;
+  padding: 16px 20px;
+  background: var(--ana-carte);
+  border: 1px solid var(--ana-bord);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(43, 33, 26, .08);
+  min-width: 0;
+}
+.ana-titre { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 0 12px; font: 600 18px/1.25 var(--ana-texte); }
+.ana-titre small { font: 400 14px var(--ana-texte); color: var(--ana-doux); }
+
+.ana-entete { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-size: 14px; }
+.ana-pastille { padding: 2px 10px; font-size: 13px; font-weight: 600; color: var(--ana-encre); background: #e8e0d4; border-radius: 999px; }
+.ana-pastille.alerte { color: #6b3f00; background: #fff4d6; }
+.ana-pastille.vert { color: #1f5a0c; background: #dff3d0; }
+
+/* ---------- chiffres clés ---------- */
+.ana-cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.ana-carte {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 12px 16px;
+  background: var(--ana-carte);
+  border: 1px solid var(--ana-bord);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(43, 33, 26, .08);
+}
+.ana-carte-titre { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ana-doux); }
+.ana-icone { width: 24px; height: 24px; object-fit: contain; flex: none; }
+.ana-carte-valeur { font: 700 22px/1.2 var(--ana-texte); white-space: pre-line; font-variant-numeric: tabular-nums; }
+.ana-carte-valeur.lignes { display: grid; gap: 4px; font-size: 16px; }
+.ana-carte-detail { font-size: 14px; color: var(--ana-doux); }
+
+/* ressources : le mot dans une pastille de couleur (jamais la couleur seule) */
+.ana-montant { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; white-space: nowrap; }
+.ana-puce { padding: 0 8px; font-size: 13px; font-weight: 600; border-radius: 999px; }
+.ana-puce.or { color: #5c4300; background: #ffe28a; }
+.ana-puce.elixir { color: #5a0f5c; background: #f6d3f7; }
+.ana-puce.noir { color: #fff; background: #3d2f45; }
+
+/* ---------- progression ---------- */
+.ana-barres { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 10px 24px; }
+.ana-barre { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 10px; }
+.ana-barre-nom { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; }
+.ana-pastille-cat { flex: none; width: 12px; height: 12px; border: 1px solid rgba(0, 0, 0, .45); border-radius: 3px; }
+.ana-piste-barre { position: relative; height: 24px; background: var(--ana-creux); border-radius: 6px; overflow: hidden; }
+.ana-rempli { position: absolute; inset: 0 auto 0 0; border-radius: 6px; opacity: .4; }
+.ana-chiffres {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ana-encre);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- progression + prochaines actions côte à côte ---------- */
+.ana-duo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px; }
+.ana-duo > .ana-bloc { display: flex; flex-direction: column; }
+.ana-duo .ana-barres { flex: 1; grid-template-columns: 1fr; align-content: space-evenly; gap: 10px; }
+@container (max-width: 1000px) { .ana-duo { grid-template-columns: 1fr; } }
+
+.ana-actions-defile { overflow-x: auto; }
+.ana-actions { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ana-actions th { padding: 4px 8px; font-size: 13px; font-weight: 600; color: var(--ana-doux); text-align: left; border-bottom: 1px solid var(--ana-bord); }
+.ana-actions td { padding: 6px 8px; border-bottom: 1px solid var(--ana-bord); white-space: nowrap; }
+.ana-actions .ana-quoi { white-space: normal; }
+.ana-actions .ana-quoi .ana-pastille-cat { display: inline-block; vertical-align: -1px; margin-right: 4px; }
+.ana-rang { width: 32px; text-align: center; font-weight: 700; color: var(--ana-doux); }
+.ana-niv { color: var(--ana-doux); font-weight: 600; }
+.ana-quand small { font-size: 13px; color: var(--ana-doux); }
+.ana-duree { font-weight: 600; text-align: right; }
+.ana-qui { padding: 1px 8px; font-size: 13px; font-weight: 600; color: var(--ana-encre); background: #e8e0d4; border-radius: 999px; }
+.ana-qui.labo { color: #0d3b66; background: #dbe9f8; }
+.ana-qui.animalerie { color: #6b3f00; background: #fde6cc; }
+
+/* ---------- planning ---------- */
+.ana-outils { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 12px; }
+.ana-legende { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 0; list-style: none; font-size: 13px; font-weight: 600; }
+.ana-legende li { display: flex; align-items: center; gap: 6px; }
+.ana-legende .hachure { width: 22px; height: 12px; border: 1px solid rgba(0, 0, 0, .45); border-radius: 3px; background: #b9b1a6; }
+.ana-zoom { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.ana-bouton {
+  min-height: 32px;
+  padding: 2px 12px;
+  font: 600 14px var(--ana-texte);
+  color: var(--ana-encre);
+  background: var(--ana-carte);
+  border: 1.5px solid var(--ana-bord-ctl);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.ana-bouton.gris { min-width: 32px; font-size: 16px; }
+.ana-bouton:hover { background: var(--ana-creux); }
+.ana-bouton[aria-pressed="true"] { color: #2b1d00; background: #ffc61a; border: 2px solid #1a1410; }
+.ana-bouton[aria-pressed="true"]::before { content: "✓"; margin-right: 4px; }   /* état choisi pas seulement par la couleur */
+.ana :focus-visible { outline: 3px solid #1a5fb4; outline-offset: 2px; }
+
+.ana-gantt { display: grid; grid-template-columns: 128px 1fr; border: 1px solid var(--ana-bord); border-radius: 8px; overflow: hidden; }
+.ana-noms { background: var(--ana-creux); border-right: 1px solid var(--ana-bord); }
+.ana-noms div {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  border-top: 1px solid var(--ana-bord);
+  white-space: nowrap;
+}
+.ana-noms div:first-child { border-top: 0; color: #fff; background: var(--ana-entete); }
+.ana-noms div:last-child { border-top: 1px solid var(--ana-bord); }
+.ana-defile { overflow-x: auto; overflow-y: hidden; background: var(--ana-carte); }
+.ana-defile svg { display: block; font-family: var(--ana-texte); }
+.ana-tache { cursor: default; }
+.ana-tache:hover rect { filter: brightness(1.12); }
+/* nom écrit dans un bloc de couleur : contour sombre pour rester lisible sur toutes les couleurs de catégorie */
+.ana-etiquette { font: 700 11.5px var(--ana-texte); fill: #fff; stroke: #1d120a; stroke-width: 2.6px; paint-order: stroke; stroke-linejoin: round; pointer-events: none; }
+.ana-mois { font: 600 12px var(--ana-texte); fill: #fff; }
+.ana-marque { font: 700 11.5px var(--ana-texte); }
+.ana-reste { font: italic 600 11.5px var(--ana-texte); fill: var(--ana-doux); }
+.ana-note { margin: 8px 0 0; font-size: 13px; color: var(--ana-doux); }
+.ana-vide { margin: 0; padding: 12px 0; color: var(--ana-doux); }
+
+/* ---------- rapport texte ---------- */
+.ana-texte summary { min-height: 32px; font-weight: 600; cursor: pointer; }
+.ana-texte[open] summary { margin-bottom: 12px; }
+.ana-texte pre {
+  max-height: 480px;
+  overflow: auto;
+  margin: 0;
+  padding: 12px 14px;
+  font: 13px/1.45 Consolas, "Cascadia Mono", monospace;
+  background: var(--ana-creux);
+  border-radius: 8px;
+  white-space: pre-wrap;
+}
+
+/* ---------- page autonome (rapports/analyse_*.html) ---------- */
+body.ana-page { margin: 0; padding: 24px; min-height: 100vh; color: #2b211a; background: #f4efe6; }
+.ana-h1 { margin: 0 0 16px; font: 26px/1.2 "Supercell-Magic", "Segoe UI Black", "Arial Black", sans-serif; color: #2b211a; }
+.ana-pied { margin: 16px 0 0; font: 13px/1.45 "Segoe UI", system-ui, sans-serif; color: #5c4d40; text-align: center; }
+
+@media print {
+  body.ana-page { padding: 0; background: #fff; }
+  .ana-zoom { display: none; }
+  .ana-bloc, .ana-carte { box-shadow: none; break-inside: avoid; }
+  .ana-defile { overflow: visible; }
+  .ana-defile svg { width: 100%; height: auto; }
+  .ana-texte pre { max-height: none; overflow: visible; }
+}
+@media (prefers-reduced-motion: reduce) { .ana * { transition: none !important; } }
